@@ -1,0 +1,7 @@
+node_modules/
+build/
+dist/
+sign/
+*.pem
+*.log
+.vela-home/

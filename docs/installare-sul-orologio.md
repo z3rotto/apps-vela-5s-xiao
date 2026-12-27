@@ -1,0 +1,41 @@
+# Installare «Ciao mondo» sul Watch S5 da Android
+
+**Nessun passo di questa pagina è stato provato da noi.** Viene da fonti di terzi lette il 27/12/2026:
+[guida moto-nav-hud](https://github.com/ThanhNg224/moto-nav-hud/blob/HEAD/docs/guides/S1-cai-rpk-len-s5.md) (S5 46 mm, firmware 3.222.007, Mi Fitness 3.60.0i, telefono OPPO) e [documentazione AstroBox](https://abox.run/docs/usage/connection).
+
+File da installare: `ciao-mondo/dist/dev.esempio.ciaomondo.debug.1.0.0.rpk` (si rigenera con `npm run build`).
+
+## Prima di cominciare (a mano)
+- **AuthKey e account:** le app di terzi ottengono il controllo completo dell'orologio e chiedono il login Xiaomi. Decidi tu se ti sta bene. Non incollare mai password o AuthKey in chat, file o repo.
+- **Non premere «Annulla associazione»** in Mi Fitness: invalida la chiave e può cancellare dati dell'orologio.
+- Sull'orologio: Impostazioni → Informazioni, annota modello e firmware. In Mi Fitness annota la versione. Batteria sopra il 30%.
+
+## Via A: Notify for Xiaomi (quella riferita funzionante su S5)
+1. Copia il file `.rpk` nella cartella **Download** del telefono (cavo USB, Drive o allegato).
+2. Installa **Notify for Xiaomi** (`com.mc.xiaomi1`) dal Play Store. Potrebbe servire la versione Pro (circa 3 $, non chiarito): l'acquisto è una tua scelta.
+3. Android → Impostazioni → App → **Mi Fitness** → **Arresto forzato**, poi Autorizzazioni → **Dispositivi nelle vicinanze** → Non consentire.
+4. Apri Notify, segui la procedura guidata, scegli il Watch S5 e accedi con il tuo account Xiaomi **dentro l'app**. Conferma l'abbinamento sull'orologio se richiesto.
+5. Attendi lo stato «connesso».
+6. Notify → **Device** → **Third party app** → scegli il file `.rpk` da Download, con l'orologio vicino.
+7. Sull'orologio apri l'elenco app (tasto superiore) → **Ciao mondo** → tocca il pulsante: deve comparire «Funziona!».
+
+Se Notify non si connette, la fonte riporta che può servire **disinstallare** Mi Fitness (senza annullare l'associazione).
+
+### Ripristinare Mi Fitness
+1. Disconnetti/arresta Notify e togligli il permesso «Dispositivi nelle vicinanze». Non rimuovere il dispositivo dall'account.
+2. Ridai il permesso a Mi Fitness, aprila e attendi la riconnessione. Controlla che i dati salute si sincronizzino. Che la riconnessione avvenga senza riabbinare è una deduzione della fonte, non un fatto provato.
+
+## Via B: AstroBox (riserva; il S5 rientra in «Watch S3 e successivi», interfaccia in cinese)
+Attenzione: richiede «Connetti nuovo telefono» sull'orologio, quindi potresti dover riabbinare Mi Fitness dopo.
+1. Copia il `.rpk` in Download. Arresta Mi Fitness come al passo A3 (deduzione, AstroBox non lo chiede).
+2. Scarica l'APK da https://abox.run (Android 10+) e concedi posizione precisa, Bluetooth e dispositivi nelle vicinanze.
+3. Scheda dispositivo → cambia dispositivo → **导入** (importa) → accedi all'account Xiaomi → **登录**.
+4. Orologio: Impostazioni → Il mio dispositivo → **Connetti nuovo telefono** → conferma. In AstroBox scegli il S5, conferma sull'orologio e accetta l'abbinamento Android.
+5. Coda (队列) → **＋** → scegli il `.rpk`; se resta in coda premi **开始** (avvia).
+
+## Se fallisce
+- Nessuna voce «Third party app»: aggiorna Notify; forse serve Pro.
+- Errore di installazione: copia il testo esatto, con versioni di firmware e app.
+- Aggiornamento che non si vede: aumenta `versionCode` in `src/manifest.json` e ricompila.
+
+La via con Mi Fitness + `adb` non funziona con Mi Fitness 3.60.0i secondo la stessa guida.
