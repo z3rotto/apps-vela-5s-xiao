@@ -2,13 +2,20 @@
   <div class="page">
     <text class="title">{{ message }}</text>
     <input class="btn" type="button" value="Tocca qui" onclick="toggle" />
+    <input class="link" type="button" value="Sonda" onclick="openSonda" />
   </div>
 </template>
 
 <script>
+import router from '@system.router'
+
 export default {
   private: {
     message: 'Ciao mondo'
+  },
+
+  openSonda() {
+    router.push({ uri: '/pages/sonda' })
   },
 
   toggle() {
@@ -41,5 +48,15 @@ export default {
   background-color: #ff6900;
   font-size: 32px;
   color: #000000;
+}
+
+.link {
+  width: 200px;
+  height: 60px;
+  margin-top: 20px;
+  border-radius: 30px;
+  background-color: #333333;
+  font-size: 28px;
+  color: #ffffff;
 }
 </style>

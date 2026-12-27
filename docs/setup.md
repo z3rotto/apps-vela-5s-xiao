@@ -17,7 +17,7 @@ Scelta: toolchain da riga di comando (`aiot-toolkit`), non AIoT-IDE. Nessun `sud
 ## Comandi (da `ciao-mondo/`)
 ```bash
 npm install
-npm run build          # -> dist/dev.esempio.ciaomondo.debug.1.0.0.rpk
+npm run build          # -> dist/dev.esempio.ciaomondo.debug.1.1.0.rpk
 HOME="$(realpath ../.vela-home)" npm run test:emulatore   # build + emulatore senza finestra + screenshot in docs/screenshots/
 ```
 La prova non confronta le immagini: `SCREENSHOT OK` dice solo che sono state scattate, vanno guardate.

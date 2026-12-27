@@ -3,7 +3,7 @@
 **Nessun passo di questa pagina è stato provato da noi.** Viene da fonti di terzi lette il 27/12/2026:
 [guida moto-nav-hud](https://github.com/ThanhNg224/moto-nav-hud/blob/HEAD/docs/guides/S1-cai-rpk-len-s5.md) (S5 46 mm, firmware 3.222.007, Mi Fitness 3.60.0i, telefono OPPO) e [documentazione AstroBox](https://abox.run/docs/usage/connection).
 
-File da installare: `ciao-mondo/dist/dev.esempio.ciaomondo.debug.1.0.0.rpk` (si rigenera con `npm run build`).
+File da installare: `ciao-mondo/dist/dev.esempio.ciaomondo.debug.1.1.0.rpk` (si rigenera con `npm run build`).
 
 ## Prima di cominciare (a mano)
 - **AuthKey e account:** le app di terzi ottengono il controllo completo dell'orologio e chiedono il login Xiaomi. Decidi tu se ti sta bene. Non incollare mai password o AuthKey in chat, file o repo.

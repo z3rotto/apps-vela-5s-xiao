@@ -2,13 +2,13 @@
 const os=require('os'),path=require('path'),fs=require('fs');
 const root=path.join(__dirname,'..');
 const {VvdManager}=require(path.join(root,'node_modules/@aiot-toolkit/emulator'));
-const pkg=require(path.join(root,'src/manifest.json')).package;
+const {package:pkg,versionName}=require(path.join(root,'src/manifest.json'));
 const out=path.join(root,'../docs/screenshots');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_modules/@miwt/adb/bin/linux')+':'+process.env.PATH;
 (async()=>{
   const m=new VvdManager({sdkHome:path.join(os.homedir(),'.vela/sdk')});
-  const rpk=path.join(root,'dist',fs.readdirSync(path.join(root,'dist')).find(f=>f.endsWith('.debug.1.0.0.rpk')));
+  const rpk=path.join(root,'dist',fs.readdirSync(path.join(root,'dist')).find(f=>f.endsWith('.debug.'+versionName+'.rpk')));
   const r=await m.startVvd({vvdName:'s5',qtHideWindow:true,grpcPort:8554}); // niente serialPort: il toolkit 2.0.5 genera '-port' senza valore
   try{
     await sleep(8000);
@@ -20,9 +20,15 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
     const g=r.getAgent(); await g.waitForReady(); fs.mkdirSync(out,{recursive:true});
     const shot=async n=>fs.writeFileSync(path.join(out,n),await g.getScreenshot());
     await shot('1-avvio.png');
-    g.sendMouse({x:240,y:290,buttons:1}); await sleep(150); g.sendMouse({x:240,y:290,buttons:0});
-    await sleep(3000);
-    await shot('2-dopo-tocco.png');
+    const tap=async y=>{g.sendMouse({x:240,y,buttons:1}); await sleep(150); g.sendMouse({x:240,y,buttons:0}); await sleep(3000);};
+    await tap(249); await shot('2-dopo-tocco.png');
+    await tap(339); await sleep(3000); await shot('3-sonda.png');
+    for(const n of ['4-sonda-giu.png','5-sonda-fondo.png']){
+      // trascina verso l'alto per scorrere la lista
+        for(let y=400;y>=100;y-=30){g.sendMouse({x:240,y,buttons:1}); await sleep(30);}
+      await sleep(300); g.sendMouse({x:240,y:100,buttons:0}); await sleep(1500);
+      await shot(n);
+    }
     console.log('SCREENSHOT OK');
   } finally { await m.stopVvd('s5').catch(e=>console.error(e)); }
   process.exit(0);

@@ -1,0 +1,118 @@
+<template>
+  <list class="page">
+    <list-item type="head" class="head">
+      <text class="title">Sonda</text>
+    </list-item>
+    <list-item type="row" class="row" for="{{ rows }}">
+      <text class="label">{{ $item.label }}</text>
+      <text class="value">{{ $item.value }}</text>
+    </list-item>
+    <list-item type="foot" class="head">
+      <text class="label">I dati restano sull'orologio</text>
+    </list-item>
+  </list>
+</template>
+
+<script>
+// Sola lettura: niente fetch, storage o interconnect, nulla esce dall'orologio.
+import device from '@system.device'
+import network from '@system.network'
+import sensor from '@system.sensor'
+
+const LABELS = ['Sistema', 'Piattaforma', 'Modello', 'Schermo', 'Spazio libero', 'Spazio totale', 'Rete', 'Battito', 'Passi']
+const mb = bytes => typeof bytes === 'number' ? Math.round(bytes / 1048576) + ' MB' : 'senza valore'
+
+export default {
+  private: {
+    rows: LABELS.map(label => ({ label, value: 'in attesa...' }))
+  },
+
+  set(label, value) {
+    this.rows.splice(LABELS.indexOf(label), 1, { label, value: String(value) })
+  },
+
+  // Ogni lettura è isolata: se un'API manca o rifiuta, le altre continuano
+  read(labels, call) {
+    const fail = (data, code) => labels.forEach(l => this.set(l, 'errore ' + code))
+    try {
+      call(fail)
+    } catch (e) {
+      labels.forEach(l => this.set(l, 'API assente'))
+    }
+  },
+
+  onInit() {
+    this.read(['Sistema', 'Piattaforma', 'Modello', 'Schermo'], fail => device.getInfo({
+      success: d => {
+        this.set('Sistema', d.osType + ' ' + d.osVersionName)
+        this.set('Piattaforma', d.platformVersionName + ' / API ' + d.APILevel)
+        this.set('Modello', d.model)
+        this.set('Schermo', d.screenWidth + 'x' + d.screenHeight + ' ' + d.screenShape)
+      },
+      fail
+    }))
+    this.read(['Spazio libero'], fail => device.getAvailableStorage({
+      success: d => this.set('Spazio libero', mb(d.availableStorage)),
+      fail
+    }))
+    this.read(['Spazio totale'], fail => device.getTotalStorage({
+      success: d => this.set('Spazio totale', mb(d.totalStorage)),
+      fail
+    }))
+    this.read(['Rete'], fail => network.getType({
+      success: d => this.set('Rete', d.type),
+      fail
+    }))
+    // Battito e passi non sono nella documentazione: nomi presi da progetti di terzi
+    this.read(['Battito'], fail => sensor.subscribeHeartRate({
+      callback: d => this.set('Battito', d.heartRate !== undefined ? d.heartRate + ' bpm' : JSON.stringify(d)),
+      fail
+    }))
+    this.read(['Passi'], fail => sensor.subscribeStepCounter({
+      callback: d => this.set('Passi', d.steps !== undefined ? d.steps : JSON.stringify(d)),
+      fail
+    }))
+  },
+
+  onDestroy() {
+    try { sensor.unsubscribeHeartRate() } catch (e) {}
+    try { sensor.unsubscribeStepCounter() } catch (e) {}
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+}
+
+.head {
+  height: 110px;
+  justify-content: center;
+  align-items: center;
+}
+
+.row {
+  height: 90px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  font-size: 40px;
+  color: #ff6900;
+}
+
+.label {
+  font-size: 24px;
+  color: #999999;
+}
+
+.value {
+  font-size: 30px;
+  color: #ffffff;
+}
+</style>
