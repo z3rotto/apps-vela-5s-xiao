@@ -31,7 +31,7 @@ Su una macchina nuova vanno prima scaricati emulatore e AVD: `HOME="$(realpath .
 - L'immagine è un Vela 5.0 generico, non il firmware del Watch S5.
 
 ## Firma di release (da fare a mano)
-Un hook di sicurezza di questa macchina impedisce all'agente di creare chiavi. La build debug è firmata con il certificato pubblico incluso nel toolkit e basta per il sideload di un'app senza `interconnect` (riferito da terzi, non provato da noi). Se vuoi una release con chiave tua:
+Un hook di sicurezza di questa macchina impedisce all'agente di creare chiavi. La build debug è firmata con il certificato pubblico incluso nel toolkit e basta per il sideload di un'app senza `interconnect` (riferito da terzi, non provato da noi). Se vuoi una release con chiave tua (comando e cartella `sign/` come nella [pagina ufficiale](https://iot.mi.com/vela/quickapp/en/guide/start/use-ide.html); la release non è stata provata):
 ```bash
 cd ciao-mondo && mkdir sign
 openssl req -newkey rsa:2048 -nodes -keyout sign/private.pem -x509 -days 3650 -out sign/certificate.pem -subj /CN=ciao-mondo
