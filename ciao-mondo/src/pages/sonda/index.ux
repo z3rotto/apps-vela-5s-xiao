@@ -8,7 +8,7 @@
       <text class="value">{{ $item.value }}</text>
     </list-item>
     <list-item type="foot" class="head">
-      <text class="label">I dati restano sull'orologio</text>
+      <text class="label">Nessun dato inviato</text>
     </list-item>
   </list>
 </template>
@@ -33,12 +33,21 @@ export default {
 
   // Ogni lettura è isolata: se un'API manca o rifiuta, le altre continuano
   read(labels, call) {
-    const fail = (data, code) => labels.forEach(l => this.set(l, 'errore ' + code))
+    const fail = (data, code) => labels.forEach(l => this.set(l, 'errore ' + code + (data ? ' ' + data : '')))
     try {
       call(fail)
     } catch (e) {
-      labels.forEach(l => this.set(l, 'API assente'))
+      labels.forEach(l => this.set(l, 'eccezione: ' + e.message))
     }
+  },
+
+  // Per le API non documentate: distingue "non esiste" da "esiste e fallisce"
+  subscribe(label, method, key, unit) {
+    if (typeof sensor[method] !== 'function') return this.set(label, 'API assente')
+    this.read([label], fail => sensor[method]({
+      callback: d => this.set(label, d && d[key] !== undefined ? d[key] + unit : JSON.stringify(d)),
+      fail
+    }))
   },
 
   onInit() {
@@ -64,14 +73,8 @@ export default {
       fail
     }))
     // Battito e passi non sono nella documentazione: nomi presi da progetti di terzi
-    this.read(['Battito'], fail => sensor.subscribeHeartRate({
-      callback: d => this.set('Battito', d.heartRate !== undefined ? d.heartRate + ' bpm' : JSON.stringify(d)),
-      fail
-    }))
-    this.read(['Passi'], fail => sensor.subscribeStepCounter({
-      callback: d => this.set('Passi', d.steps !== undefined ? d.steps : JSON.stringify(d)),
-      fail
-    }))
+    this.subscribe('Battito', 'subscribeHeartRate', 'heartRate', ' bpm')
+    this.subscribe('Passi', 'subscribeStepCounter', 'steps', '')
   },
 
   onDestroy() {
@@ -95,7 +98,7 @@ export default {
 }
 
 .row {
-  height: 90px;
+  height: 130px; /* le righe di list senza altezza fissa spariscono */
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -112,7 +115,9 @@ export default {
 }
 
 .value {
-  font-size: 30px;
+  width: 400px;
+  text-align: center;
+  font-size: 26px;
   color: #ffffff;
 }
 </style>

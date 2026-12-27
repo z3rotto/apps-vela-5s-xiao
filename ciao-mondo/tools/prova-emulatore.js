@@ -23,7 +23,7 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
     const tap=async y=>{g.sendMouse({x:240,y,buttons:1}); await sleep(150); g.sendMouse({x:240,y,buttons:0}); await sleep(3000);};
     await tap(249); await shot('2-dopo-tocco.png');
     await tap(339); await sleep(3000); await shot('3-sonda.png');
-    for(const n of ['4-sonda-giu.png','5-sonda-fondo.png']){
+    for(const n of ['4-sonda-giu.png','5-sonda-giu.png','6-sonda-fondo.png']){
       // trascina verso l'alto per scorrere la lista
         for(let y=400;y>=100;y-=30){g.sendMouse({x:240,y,buttons:1}); await sleep(30);}
       await sleep(300); g.sendMouse({x:240,y:100,buttons:0}); await sleep(1500);

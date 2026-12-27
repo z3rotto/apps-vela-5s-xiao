@@ -19,7 +19,7 @@ File da installare: `ciao-mondo/dist/dev.esempio.ciaomondo.debug.1.1.0.rpk` (si 
 4. Apri Notify, segui la procedura guidata, scegli il Watch S5 e accedi **dentro l'app** con l'account Xiaomi a cui l'orologio è **attualmente associato**. Conferma l'abbinamento sull'orologio se richiesto.
 5. Attendi lo stato «connesso».
 6. Notify → **Device** → **Third party app** → scegli il file `.rpk` da Download, con l'orologio vicino.
-7. Sull'orologio apri l'elenco app (tasto superiore) → **Ciao mondo** → tocca il pulsante: deve comparire «Funziona!».
+7. Sull'orologio apri l'elenco app (tasto superiore) → **Ciao mondo** → tocca il pulsante: deve comparire «Funziona!». Poi apri **Sonda**, scorri e fotografa tutte le righe (vedi [sonda](sonda.md)).
 
 Se Notify non si connette, la fonte riporta che può servire **disinstallare** Mi Fitness (senza annullare l'associazione).
 

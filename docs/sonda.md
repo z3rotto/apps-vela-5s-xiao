@@ -18,6 +18,7 @@ In emulatore si verifica solo che la pagina si apra, che le letture documentate 
 ## Sull'orologio, come leggere il risultato
 Fotografa tutte le righe.
 - Battito e passi non sono nella documentazione: i nomi (`subscribeHeartRate`, `subscribeStepCounter`) vengono da progetti di terzi.
-- **API assente**: la chiamata è andata in eccezione (di norma la funzione non esiste). **errore N**: esiste ma rifiuta (203 non supportata, 201 rifiutata dall'utente).
+- **API assente**: la funzione non esiste. **eccezione: …**: esiste ma la chiamata è andata in errore. **errore N …**: la richiesta è stata rifiutata (203 non supportata, 201 rifiutata dall'utente).
+- **Rete** può cambiare mentre Notify è connesso e Mi Fitness è ferma: rileggila anche dopo aver ripristinato Mi Fitness.
 - **in attesa...** che non cambia: la chiamata è accettata ma non arrivano dati. Per il battito indossa l'orologio e aspetta un minuto; per i passi fai qualche passo.
 - Un errore su battito o passi può anche dipendere da un permesso non documentato che non abbiamo dichiarato: non dimostra che il dato sia irraggiungibile.
