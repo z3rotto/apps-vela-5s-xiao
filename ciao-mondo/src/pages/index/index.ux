@@ -3,6 +3,7 @@
     <text class="title">{{ message }}</text>
     <input class="btn" type="button" value="Tocca qui" onclick="toggle" />
     <input class="link" type="button" value="Sonda" onclick="openSonda" />
+    <input class="link" type="button" value="Audio" onclick="openAudio" />
   </div>
 </template>
 
@@ -16,6 +17,10 @@ export default {
 
   openSonda() {
     router.push({ uri: '/pages/sonda' })
+  },
+
+  openAudio() {
+    router.push({ uri: '/pages/audio' })
   },
 
   toggle() {

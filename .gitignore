@@ -5,3 +5,10 @@ sign/
 *.pem
 *.log
 .vela-home/
+.env*
+*.key
+*.p12
+*.jks
+*.keystore
+*.rpk
+.claude/

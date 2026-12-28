@@ -1,9 +1,9 @@
 {
   "package": "dev.esempio.ciaomondo",
   "name": "Ciao mondo",
-  "versionName": "1.1.0",
-  "versionCode": 2,
-  "minPlatformVersion": 1200,
+  "versionName": "1.2.0",
+  "versionCode": 3,
+  "minPlatformVersion": 1000,
   "icon": "/common/logo.png",
   "deviceTypeList": [
     "watch"
@@ -20,6 +20,15 @@
     },
     {
       "name": "system.sensor"
+    },
+    {
+      "name": "system.record"
+    },
+    {
+      "name": "system.audio"
+    },
+    {
+      "name": "system.file"
     }
   ],
   "config": {
@@ -34,6 +43,9 @@
       },
       "pages/sonda": {
         "component": "index"
+      },
+      "pages/audio": {
+        "component": "audio"
       }
     }
   }

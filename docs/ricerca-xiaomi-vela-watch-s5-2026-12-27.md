@@ -162,10 +162,6 @@ Le specifiche del «Xiaomi Watch 5» (Snapdragon W5, 2+32 GB) **non** valgono pe
 
 ## 5. Claude Code: skill, plugin, MCP
 
-### In locale
-- `~/.claude/skills` e `~/.claude/plugins` (compresi i link simbolici e la cache dei marketplace): nessuna skill o plugin su Vela, quick app, Xiaomi o smartwatch. L'unico riscontro testuale è un elenco di enum dentro la skill notebooklm, non pertinente.
-- `claude mcp list`: nessun server il cui nome o comando contenga vela, xiaomi, quickapp o watch.
-
 ### Online
 | Cosa | Note |
 |---|---|

@@ -1,3 +1,26 @@
-# Mini app per Xiaomi Watch S5
+# App Vela per Xiaomi Watch S5
 
-«Ciao mondo» più una [pagina sonda](docs/sonda.md) in `ciao-mondo/`. Vedi [setup](docs/setup.md), [installazione sull'orologio](docs/installare-sul-orologio.md) e la [ricerca](docs/ricerca-xiaomi-vela-watch-s5-2026-12-27.md).
+Mini app (quick app Xiaomi Vela) per lo Xiaomi Watch S5 46 mm globale. Progetto personale, non affiliato a Xiaomi.
+
+## Cosa c'è
+`ciao-mondo/`, versione 1.2.0:
+- **Ciao mondo**: un pulsante che cambia il testo.
+- **Sonda**: mostra sistema, spazio, rete, battito e passi ([dettagli](docs/sonda.md)).
+- **Audio**: registra 5 secondi e li riascolta.
+
+Provata solo nell'emulatore Vela 5.0, **non ancora su un orologio vero**; in emulatore il microfono e l'altoparlante non sono verificati.
+
+## Compilare
+Serve Node.js (usato: 24).
+```bash
+cd ciao-mondo
+npm ci
+npm run build      # -> dist/dev.esempio.ciaomondo.debug.1.2.0.rpk
+```
+Emulatore e firma di release: [docs/setup.md](docs/setup.md).
+
+## Installare
+Non c'è uno store: serve un telefono Android e un'app di terzi (Notify for Xiaomi o AstroBox), che ottiene il controllo dell'orologio. Passi e limiti in [docs/installare-sul-orologio.md](docs/installare-sul-orologio.md).
+
+## Altro
+[Ricerca tecnica](docs/ricerca-xiaomi-vela-watch-s5-2026-12-27.md) · [Changelog](CHANGELOG.md)

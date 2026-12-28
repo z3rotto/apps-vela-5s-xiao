@@ -1,6 +1,6 @@
 # Pagina sonda
 
-Si apre con il pulsante **Sonda** nella schermata iniziale; si scorre con il dito. Legge e mostra soltanto: nessun `fetch`, `interconnect` o salvataggio, quindi nulla esce dall'orologio. In `manifest.json` sono dichiarate solo le feature `system.device`, `system.network`, `system.sensor` (più `system.router`); nessun `permissions`.
+Si apre con il pulsante **Sonda** nella schermata iniziale; si scorre con il dito. Legge e mostra soltanto: nessun `fetch`, `interconnect` o salvataggio, quindi nulla esce dall'orologio. Per la sonda servono le feature `system.device`, `system.network`, `system.sensor` (più `system.router`); il manifest dichiara anche `system.record`, `system.audio` e `system.file` per la pagina Audio. Nessun `permissions`.
 
 | Riga | In emulatore (27/12/2026) | Cosa vale |
 |---|---|---|

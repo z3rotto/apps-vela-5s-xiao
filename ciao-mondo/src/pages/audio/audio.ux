@@ -1,0 +1,114 @@
+<template>
+  <div class="page">
+    <text class="status">{{ status }}</text>
+    <input class="btn" type="button" value="Registra 5 s" onclick="rec" />
+    <input class="btn" type="button" value="Riascolta" onclick="play" />
+  </div>
+</template>
+
+<script>
+// La registrazione resta sull'orologio e viene cancellata uscendo dalla pagina
+import record from '@system.record'
+import audio from '@system.audio'
+import file from '@system.file'
+
+export default {
+  private: {
+    status: 'Pronto'
+  },
+
+  onInit() {
+    this.uri = ''
+    this.busy = false
+    this.closed = false
+    audio.onplay = () => { this.status = 'Riproduco...' }
+    audio.onended = () => { this.status = 'Fine riproduzione' }
+    audio.onerror = () => { this.status = 'errore di riproduzione' }
+  },
+
+  rec() {
+    if (this.busy) return
+    this.busy = true
+    this.remove()
+    this.status = 'Parla ora...'
+    try {
+      audio.stop()
+      record.start({
+        duration: 5000,
+        sampleRate: 16000,
+        format: 'wav',
+        success: d => {
+          // uscita durante la registrazione: il file arriva dopo onDestroy
+          if (this.closed) return file.delete({ uri: d.uri })
+          this.busy = false
+          this.uri = d.uri
+          this.status = 'Registrato'
+        },
+        fail: (data, code) => {
+          this.busy = false
+          this.status = 'errore ' + code + ' ' + data
+        }
+      })
+    } catch (e) {
+      this.busy = false
+      this.status = 'eccezione: ' + e.message
+    }
+  },
+
+  play() {
+    if (this.busy) return
+    if (!this.uri) {
+      this.status = 'Prima registra'
+      return
+    }
+    try {
+      audio.src = this.uri
+      audio.play()
+    } catch (e) {
+      this.status = 'eccezione: ' + e.message
+    }
+  },
+
+  remove() {
+    if (this.uri) file.delete({ uri: this.uri })
+    this.uri = ''
+  },
+
+  onDestroy() {
+    this.closed = true
+    try { record.stop() } catch (e) {}
+    try { audio.stop() } catch (e) {}
+    audio.onplay = audio.onended = audio.onerror = null
+    this.remove()
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #000000;
+}
+
+.status {
+  width: 380px;
+  height: 100px;
+  text-align: center;
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.btn {
+  width: 260px;
+  height: 80px;
+  margin-top: 20px;
+  border-radius: 40px;
+  background-color: #ff6900;
+  font-size: 30px;
+  color: #000000;
+}
+</style>
