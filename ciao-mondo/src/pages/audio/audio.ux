@@ -29,10 +29,10 @@ export default {
   rec() {
     if (this.busy) return
     this.busy = true
-    this.remove()
     this.status = 'Parla ora...'
     try {
       audio.stop()
+      this.remove()
       record.start({
         duration: 5000,
         sampleRate: 16000,

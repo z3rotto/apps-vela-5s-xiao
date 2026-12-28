@@ -20,6 +20,8 @@ npm install
 npm run build          # -> dist/dev.esempio.ciaomondo.debug.1.2.0.rpk
 HOME="$(realpath ../.vela-home)" npm run test:emulatore   # build + emulatore senza finestra + screenshot in docs/screenshots/
 ```
+Il giro Audio è separato (dopo `npm run build`): `HOME="$(realpath ../.vela-home)" node tools/prova-emulatore.js audio`. In emulatore registrazione e avvio della riproduzione funzionano, ma «Fine riproduzione» non è comparso entro circa 8 s (audio disattivato con `QEMU_AUDIO_DRV=none`): da verificare sull'orologio.
+
 La prova non confronta le immagini: `SCREENSHOT OK` dice solo che sono state scattate, vanno guardate.
 
 Su una macchina nuova vanno prima scaricati emulatore e AVD: `HOME="$(realpath ../.vela-home)" npx aiot crateVelaAvd` (interattivo; scegliere `vela-watch-5.0`, nome `s5`, 480×480). Io ho creato l'AVD con uno script temporaneo, quindi questo comando non è provato.
