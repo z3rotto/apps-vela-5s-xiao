@@ -1,5 +1,9 @@
 # Changelog
 
+## Intervalli 1.2.2 (02/01/2027)
+- Dopo un richiamo riuscito lo schermo viene rilasciato dopo 8 s invece di restare acceso; la pagina lo chiede solo quando è davanti.
+- Corretti i casi in cui la pagina risultava nascosta o visibile al contrario.
+
 ## Intervalli 1.2.1 (02/01/2027)
 - Fuori dalla pagina prova anche a ricaricarla (`router.replace`) per riportare l'app davanti.
 - La schermata «Fine» riporta: notifica di sistema, cambi di fase a pagina nascosta, ritorni davanti.

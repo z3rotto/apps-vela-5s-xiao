@@ -14,7 +14,7 @@ In `moto-nav-hud`, sul S5 con firmware 3.222.007, una versione dell'app si conge
 ## Avviso di fase (1.2.0)
 **Notifiche:** `@system.notification` **non è documentata** su Vela, nessuno dei 7 repo studiati la usa ed è **assente nell'emulatore** (`can not find feature`). Questo non dimostra che manchi sul S5: l'emulatore non ha nemmeno `brightness` e `bluetooth.ble`, che sull'orologio funzionano. **Sul S5 (fw 3.220.063) è da provare:** Intervalli 1.2.0 la dichiara, se c'è chiama `notification.show`, e nella schermata «Fine» scrive «Notifiche: assenti / chiamata inviata / errore». Ripieghi a ogni cambio di fase: `audio.meta` con la fase come titolo (forse visibile nel controllo musica), `setKeepScreenOn(true)` per 8 s (tentativo: potrebbe solo impedire lo spegnimento, non riaccendere) e, solo se la pagina non è davanti, `prompt.showToast`. La scritta a comparsa con l'app aperta **blocca i tocchi** sui pulsanti che copre (visto in emulatore), per questo lì non si usa. In background nulla di questo è verificato.
 
-**Avviso che accende lo schermo, app in background: quale caso vale sul S5?** **Non ancora noto**, lo dice la prova sul polso di Intervalli 1.2.1. I tre casi: (1) **notifica di sistema**: `@system.notification` non documentata e assente in emulatore; (2) **schermo che si accende con la pagina davanti**: si tenta `setKeepScreenOn(true)` e, se la pagina risulta nascosta, `router.replace` (nessuna API documentata porta un'app davanti: la doc di `app` e `router` non ne ha); (3) **niente fuori dall'app**: resta la vibrazione. La schermata «Fine» scrive «Notif. no / inviata / errore · fuori N · avanti M»: N = cambi di fase con la pagina nascosta, M = richiami dopo i quali la pagina si è rimostrata (che la si veda davvero lo dice solo chi guarda).
+**Avviso che accende lo schermo, app in background: quale caso vale sul S5?** **Non ancora noto**, lo dice la prova sul polso di Intervalli 1.2.2. I tre casi: (1) **notifica di sistema**: `@system.notification` non documentata e assente in emulatore; (2) **schermo che si accende con la pagina davanti**: si tenta `setKeepScreenOn(true)` e, se la pagina risulta nascosta, `router.replace` (nessuna API documentata porta un'app davanti: la doc di `app` e `router` non ne ha); (3) **niente fuori dall'app**: resta la vibrazione. La schermata «Fine» scrive «Notif. no / inviata / errore · fuori N · avanti M»: N = cambi di fase con la pagina nascosta, M = richiami dopo i quali la pagina si è rimostrata (che la si veda davvero lo dice solo chi guarda).
 
 
 ## Schermo acceso
@@ -32,8 +32,8 @@ La 1.1.0 è confermata in background sul S5; la 1.2.0 è provata solo nell'emula
 cd timer-intervalli
 npm ci
 npm test
-npm run build   # -> dist/dev.esempio.timerintervalli.debug.1.2.1.rpk
-HOME="$(realpath ../.vela-home)" node tools/prova-emulatore.js               # poi: ... persistenza
+npm run build   # -> dist/dev.esempio.timerintervalli.debug.1.2.2.rpk
+HOME="$(realpath ../.vela-home)" node tools/prova-emulatore.js               # poi: ... persistenza (ferma anche il timer rimasto); "ciclo" fa un giro senza pause
 ```
 Installazione: come [Ciao mondo](../docs/installare-sul-orologio.md), con Notify for Xiaomi.
 

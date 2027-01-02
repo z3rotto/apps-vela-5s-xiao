@@ -80,7 +80,7 @@ export default {
     this.timeText = r.done ? '00:00' : timer.clock(Math.max(0, paused ? r.left : r.end - Date.now()))
     this.pauseLabel = r.done ? 'Ripeti' : paused ? 'Riprendi' : 'Pausa'
     this.stopLabel = r.done ? 'Esci' : 'Stop'
-    this.keepOn(!r.done && !paused)
+    this.keepOn(this.shown && !r.done && !paused && !app.recallOpen)
     this.warn = r.done ? app.notice + ' · fuori ' + app.away + ' · avanti ' + app.recalled : app.warn || this.screenWarn
   },
 
@@ -117,6 +117,7 @@ export default {
 
   toggle() {
     const app = this.$app.$def
+    app.recallOpen = false
     const r = app.run
     if (!r) return
     if (r.done) app.start(r.config)
@@ -126,6 +127,7 @@ export default {
   },
 
   stop() {
+    this.$app.$def.recallOpen = false
     this.$app.$def.stop()
     this.render()
   },
@@ -147,13 +149,17 @@ export default {
     this.$app.$def.page = this.mark = Date.now()
     this.$app.$def.seen = true
     if (Date.now() - this.$app.$def.recalling < 3000) this.$app.$def.recalled++
+    else this.$app.$def.recallOpen = false // l'ha riaperta l'utente
+    this.shown = true
     this.awake = false
     this.$app.$def.tick()
     this.render()
   },
 
   onHide() {
-    this.$app.$def.visible = false
+    this.shown = false
+    if (this.$app.$def.page === this.mark) this.$app.$def.visible = false
+    this.keepOn(false)
   },
 
   onDestroy() {

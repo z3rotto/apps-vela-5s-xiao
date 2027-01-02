@@ -25,7 +25,11 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
     const shot=async n=>fs.writeFileSync(path.join(out,n),await g.getScreenshot());
     const tap=async(x,y,wait=800)=>{g.sendMouse({x,y,buttons:1}); await sleep(150); g.sendMouse({x,y,buttons:0}); await sleep(wait);};
     if(again){ await shot('8-riavvio.png'); await tap(320,384); await shot('8b-dopo-stop.png'); }
-    else {
+    else if(process.argv[2]==='ciclo'){
+      // un ciclo intero senza pause
+      await tap(342,74); await tap(240,384,1000); await sleep(33000); await shot('14-ciclo-fine.png');
+      await tap(320,384,2000); await shot('15-ciclo-esci.png');
+    } else {
       await shot('1-impostazioni.png');
       await tap(342,74); await shot('2-preset-prova.png');      // Prova: 10 s / 5 s / 2 cicli
       await tap(240,384,2000); await shot('3-lavoro.png');      // Avvia (con la scritta di fase)
