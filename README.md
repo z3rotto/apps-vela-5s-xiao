@@ -24,6 +24,8 @@ npm run build      # -> dist/dev.esempio.ciaomondo.debug.1.2.0.rpk
 Emulatore e firma di release: [docs/setup.md](docs/setup.md).
 
 ## Installare
+Il proprietario usa solo Notify for Xiaomi (non Mi Fitness): rete e messaggi verso l'orologio via Mi Fitness non sono disponibili; il ponte di Notify è [da verificare](docs/studio-repo-vela.md).
+
 Non c'è uno store: serve un telefono Android e un'app di terzi (Notify for Xiaomi o AstroBox), che ottiene il controllo dell'orologio. Passi e limiti in [docs/installare-sul-orologio.md](docs/installare-sul-orologio.md).
 
 ## Altro

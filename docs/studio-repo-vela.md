@@ -2,6 +2,11 @@
 
 Data: 2 gennaio 2027. Solo lettura dei cloni: niente eseguito, niente installato, **nulla di quanto segue è stato provato da noi**. «Dichiarato» = lo dice l'autore; «dedotto» = conclusione mia. I riferimenti `file:riga` sono relativi al repo, salvo dove è indicata una cartella base.
 
+## Per il nostro caso: solo Notify
+Il titolare usa solo Notify for Xiaomi: `fetch` e `interconnect` **via Mi Fitness non sono disponibili**. Da quanto trovato (niente provato sul S5):
+- `fetch`: i README di [WatchNav](https://github.com/Nurdiansyah-Pratama/Navigation-For-Smartwatch) e [NothingAI](https://github.com/Nurdiansyah-Pratama/NothingAI) (Watch S4, senza licenza) dicono che Notify fa da ponte internet.
+- `interconnect`: la [pagina sviluppatori di Notify](https://mibandnotify.com/xiaomi-mi-band/notify-xms-app-instructions.php) offre `xms-wearable-lib_1.4_release.aar` (libreria propria, non quella Xiaomi), un `.rpk` e un sorgente di esempio. Non cita S5, firma, versione a pagamento né `fetch`. Niente scaricato.
+
 ## In breve
 
 1. **BLE sul S5:** solo `moto-nav-hud` lo fa funzionare (dichiarato, S5 46 mm, firmware **3.222.007**, non il nostro 3.220.063): scansione con `filters: [{}]` e UUID confrontato nel codice.

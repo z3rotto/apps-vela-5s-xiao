@@ -10,6 +10,8 @@ Non mostra coordinate GPS, né nomi o indirizzi Bluetooth.
 - Nessuna risposta: bussola.
 - Assenti nell'emulatore: schermo acceso, telefono (interconnect), Bluetooth.
 
+Il titolare usa solo Notify for Xiaomi: «Rete» e «Telefono» vanno provate con Notify collegato (`fetch` e `interconnect` via Mi Fitness non sono disponibili).
+
 Non dice nulla sull'orologio: «Telefono» senza app Android compagna può al massimo mostrare che l'API risponde.
 
 ```bash
