@@ -29,7 +29,7 @@ Esiti del titolare del 02/01/2027. «Confermata» = provata sul suo orologio.
 | **Lista spesa / checklist** (4), **segnapunti** (5), **flashcard** (6), **appunti da leggere** (7) | `storage`, `file`, `vibrator` |
 | **Timer a intervalli** (1): già fatto (`timer-intervalli/`) | `vibrator`, `brightness`, `storage` |
 
-Restano ferme: percorso GPS (9), finché `geolocation` non risponde; telecomando (10) e approva dal polso (11), finché non c'è rete; La navigazione dal telefono (12) non è più ferma per il Bluetooth (la scansione funziona), ma serve l'app Android e il collegamento non è provato.
+Restano ferme: percorso GPS (9), finché `geolocation` non risponde; telecomando (10) e approva dal polso (11), finché non c'è rete; la navigazione dal telefono (12) non è più ferma per il Bluetooth (la scansione funziona), ma serve l'app Android e il collegamento non è provato.
 
 ## Limiti che valgono per tutte
 - **Niente notifiche** create o lette da un'app: nessuna API documentata.
