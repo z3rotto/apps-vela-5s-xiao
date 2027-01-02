@@ -7,6 +7,24 @@ Il titolare usa solo Notify for Xiaomi: `fetch` e `interconnect` **via Mi Fitnes
 - `fetch`: i README di [WatchNav](https://github.com/Nurdiansyah-Pratama/Navigation-For-Smartwatch) e [NothingAI](https://github.com/Nurdiansyah-Pratama/NothingAI) (Watch S4, senza licenza) dicono che Notify fa da ponte internet.
 - `interconnect`: la [pagina sviluppatori di Notify](https://mibandnotify.com/xiaomi-mi-band/notify-xms-app-instructions.php) offre `xms-wearable-lib_1.4_release.aar` (libreria propria, non quella Xiaomi), un `.rpk` e un sorgente di esempio. Non cita S5, firma, versione a pagamento né `fetch`. Niente scaricato.
 
+## API sul Watch S5 (firmware 3.220.063, solo Notify for Xiaomi)
+Esiti del titolare del 02/01/2027. «Confermata» = provata sul suo orologio.
+
+| API | Stato |
+|---|---|
+| Vibrazione (`vibrator`) | Confermata |
+| Schermo acceso (`brightness.setKeepScreenOn`) | Confermata |
+| `storage` | Confermata |
+| `file` | Confermata |
+| QR (componente `qrcode`) | Confermata |
+| Bussola (`sensor`) | Confermata |
+| Pressione (`sensor`) | Confermata |
+| Registrazione e riascolto (`record`, `audio`) | Confermata (pagina Audio) |
+| Telefono (`interconnect`) | Riferito ok senza il testo: al massimo l'API risponde; **scambio di messaggi non provato** |
+| Rete (`fetch`) | Nessun esito (resta in attesa) |
+| GPS (`geolocation`) | Nessun esito (resta in attesa) |
+| Bluetooth (`bluetooth.ble`) | Nessun esito (resta in attesa) |
+
 ## In breve
 
 1. **BLE sul S5:** solo `moto-nav-hud` lo fa funzionare (dichiarato, S5 46 mm, firmware **3.222.007**, non il nostro 3.220.063): scansione con `filters: [{}]` e UUID confrontato nel codice.
