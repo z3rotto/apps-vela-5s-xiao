@@ -1,3 +1,164 @@
 <script>
-export default {}
+// Il motore sta qui e non nella pagina: sopravvive ai cambi di pagina e, se l'orologio lo consente, allo sfondo.
+// La verità è l'orario di fine fase salvato in storage: i tick servono solo a ridisegnare e vibrare.
+import storage from '@system.storage'
+import vibrator from '@system.vibrator'
+import audio from '@system.audio'
+import timer from './common/timer.js'
+
+// [durata ms, intervallo ms, ripetizioni] e ripiego con vibrate(): lavoro, pausa, fine
+const BUZZ = {
+  work: { start: [900, 100, 1], modes: ['long'] },
+  rest: { start: [200, 200, 2], modes: ['short', 'short'] },
+  end: { start: [700, 300, 3], modes: ['long', 'long', 'long'] }
+}
+let handle = null
+let quiet = null
+let waits = []
+let vibeId = null
+
+export default {
+  run: null, // { config, list, i, end, left, done }
+  warn: '',
+
+  onCreate() {
+    storage.get({
+      key: 'run',
+      success: text => {
+        const r = timer.restore(text, Date.now())
+        if (!r || this.run) return
+        this.run = r
+        console.log('[intervalli] ripreso, fase ' + r.i + ' di ' + r.list.length)
+        if (r.i >= r.list.length) return this.finish()
+        if (r.left === null) this.resumeTicks()
+        if (r.changed) this.buzz(r.list[r.i].type)
+        this.save()
+      }
+    })
+  },
+
+  start(config) {
+    const list = timer.phases(config)
+    this.run = { config, list, i: 0, end: Date.now() + list[0].sec * 1000, left: null }
+    this.warn = ''
+    this.save()
+    this.resumeTicks()
+    this.buzz('work')
+  },
+
+  pause() {
+    this.tick()
+    const r = this.run
+    if (!r || r.done || r.left !== null) return
+    r.left = r.end - Date.now()
+    this.halt()
+    this.sound(false)
+    this.save()
+  },
+
+  resume() {
+    const r = this.run
+    r.end = Date.now() + r.left
+    r.left = null
+    this.save()
+    this.resumeTicks()
+  },
+
+  stop() {
+    this.halt()
+    this.sound(false)
+    this.silence()
+    this.run = null
+    storage.delete({ key: 'run' })
+  },
+
+  resumeTicks() {
+    this.halt()
+    this.sound(true)
+    handle = setInterval(() => this.tick(), 250)
+  },
+
+  halt() {
+    clearInterval(handle)
+  },
+
+  tick() {
+    const r = this.run
+    if (!r || r.done || r.left !== null) return
+    const next = timer.advance(r, r.list, Date.now())
+    if (next.i === r.i) return
+    r.i = next.i
+    r.end = next.end
+    if (r.i >= r.list.length) return this.finish()
+    console.log('[intervalli] fase ' + r.list[r.i].type + ' ' + r.list[r.i].n)
+    this.save()
+    this.buzz(r.list[r.i].type)
+  },
+
+  finish() {
+    console.log('[intervalli] fine')
+    this.halt()
+    this.run.done = true
+    storage.delete({ key: 'run' })
+    this.buzz('end')
+    // l'audio resta acceso finché la vibrazione finale è passata
+    quiet = setTimeout(() => this.sound(false), 4000)
+  },
+
+  save() {
+    const r = this.run
+    storage.set({
+      key: 'run',
+      value: JSON.stringify({ config: r.config, i: r.i, end: r.end, left: r.left }),
+      fail: () => { this.warn = 'Timer non salvato' }
+    })
+  },
+
+  // audio muto in ciclo: system.audio dichiarato in config.background tiene viva l'app (da verificare sul S5)
+  sound(on) {
+    clearTimeout(quiet)
+    try {
+      if (!on) return audio.stop()
+      audio.src = '/common/silenzio.wav'
+      audio.loop = true
+      audio.play()
+    } catch (e) {
+      this.warn = 'Sfondo non disponibile'
+    }
+  },
+
+  silence() {
+    waits.forEach(clearTimeout)
+    waits = []
+    if (vibeId !== null) {
+      try { vibrator.stop(vibeId) } catch (e) {}
+      vibeId = null
+    }
+  },
+
+  buzz(kind) {
+    this.silence()
+    const b = BUZZ[kind]
+    const fallback = () => {
+      try {
+        b.modes.forEach((mode, n) => {
+          waits.push(setTimeout(() => vibrator.vibrate({ mode }), n * 800))
+        })
+      } catch (e) {
+        this.warn = 'Vibrazione non disponibile'
+      }
+    }
+    try {
+      vibrator.start({
+        duration: b.start[0],
+        interval: b.start[1],
+        count: b.start[2],
+        success: d => { vibeId = d.id },
+        fail: fallback
+      })
+    } catch (e) {
+      fallback()
+    }
+  }
+}
 </script>

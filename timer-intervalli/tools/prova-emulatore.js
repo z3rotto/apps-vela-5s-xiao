@@ -1,4 +1,4 @@
-// Uso: node tools/prova-emulatore.js [persistenza]. "persistenza" riavvia l'emulatore senza reinstallare e fotografa le impostazioni salvate.
+// Uso: node tools/prova-emulatore.js [persistenza]. "persistenza" riavvia l'emulatore senza reinstallare: il timer lasciato in corso deve riprendere al tempo giusto.
 const os=require('os'),path=require('path'),fs=require('fs');
 const root=path.join(__dirname,'..');
 const {VvdManager}=require(path.join(root,'node_modules/@aiot-toolkit/emulator'));
@@ -35,6 +35,7 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
       await sleep(16000); await shot('7-fine.png');
       await tap(320,384); await shot('7b-dopo-esci.png');       // Esci
       await tap(240,384,2000); await tap(320,384); await shot('7c-dopo-stop.png');
+      await tap(138,74); await tap(240,384,2000); await shot('7d-25min-avviato.png'); // resta in corso per il giro "persistenza"
     }
     console.log('SCREENSHOT OK');
   } finally { await m.stopVvd(avd).catch(e=>console.error(e)); }

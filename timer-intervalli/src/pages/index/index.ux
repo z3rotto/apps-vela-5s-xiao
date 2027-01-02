@@ -32,18 +32,10 @@
 </template>
 
 <script>
-// Il tempo si calcola da Date.now(): se l'app viene sospesa, al ritorno si riallinea
+// La pagina disegna e basta: lo stato del timer è in app.ux
 import storage from '@system.storage'
-import vibrator from '@system.vibrator'
 import brightness from '@system.brightness'
 import timer from '../../common/timer.js'
-
-// [durata ms, intervallo ms, ripetizioni] e ripiego con vibrate(): lavoro, pausa, fine
-const BUZZ = {
-  work: { start: [900, 100, 1], modes: ['long'] },
-  rest: { start: [200, 200, 2], modes: ['short', 'short'] },
-  end: { start: [700, 300, 3], modes: ['long', 'long', 'long'] }
-}
 
 export default {
   private: {
@@ -61,15 +53,35 @@ export default {
   },
 
   onInit() {
-    this.running = false
-    this.handle = null
-    this.waits = []
-    this.vibeId = null
+    this.awake = false
+    this.screenWarn = ''
     this.apply(timer.parse(''))
     storage.get({
       key: 'config',
-      success: data => { if (this.view === 'setup' && !this.touched) this.apply(timer.parse(data)) }
+      success: data => { if (!this.touched) this.apply(timer.parse(data)) }
     })
+    this.render()
+    this.handle = setInterval(() => this.render(), 250)
+  },
+
+  render() {
+    const app = this.$app.$def
+    const r = app.run
+    if (!r) {
+      this.view = 'setup'
+      return this.keepOn(false)
+    }
+    this.view = 'run'
+    const paused = !r.done && r.left !== null
+    const p = r.list[Math.min(r.i, r.list.length - 1)]
+    this.phaseText = r.done ? 'Fine' : p.type === 'work' ? 'Lavoro' : 'Pausa'
+    this.color = r.done ? '#ffffff' : p.type === 'work' ? '#ff6900' : '#33cc66'
+    this.cycleText = 'Ciclo ' + p.n + ' di ' + r.config.cycles
+    this.timeText = r.done ? '00:00' : timer.clock(Math.max(0, paused ? r.left : r.end - Date.now()))
+    this.pauseLabel = r.done ? 'Ripeti' : paused ? 'Riprendi' : 'Pausa'
+    this.stopLabel = r.done ? 'Esci' : 'Stop'
+    this.keepOn(!r.done && !paused)
+    this.warn = app.warn || this.screenWarn
   },
 
   apply(c) {
@@ -81,11 +93,7 @@ export default {
   },
 
   save() {
-    storage.set({
-      key: 'config',
-      value: JSON.stringify(this.config),
-      fail: () => { this.warn = 'Impostazioni non salvate' }
-    })
+    storage.set({ key: 'config', value: JSON.stringify(this.config) })
   },
 
   preset(work, rest, cycles) {
@@ -102,80 +110,30 @@ export default {
   },
 
   start() {
-    this.warn = ''
     this.save()
-    this.list = timer.phases(this.config)
-    this.state = { i: 0, end: Date.now() + this.list[0].sec * 1000 }
-    this.view = 'run'
-    this.stopLabel = 'Stop'
-    this.run()
-    this.buzz('work')
-  },
-
-  run() {
-    this.running = true
-    this.pauseLabel = 'Pausa'
-    this.keepOn(true)
-    this.show(Date.now())
-    this.handle = setInterval(() => this.tick(), 250)
-  },
-
-  halt() {
-    this.running = false
-    clearInterval(this.handle)
-    this.keepOn(false)
-  },
-
-  tick() {
-    const now = Date.now()
-    const next = timer.advance(this.state, this.list, now)
-    const changed = next.i !== this.state.i
-    this.state = next
-    if (next.i >= this.list.length) return this.finish()
-    this.show(now)
-    if (changed) this.buzz(this.list[next.i].type)
-  },
-
-  show(now) {
-    const p = this.list[this.state.i]
-    this.phaseText = p.type === 'work' ? 'Lavoro' : 'Pausa'
-    this.color = p.type === 'work' ? '#ff6900' : '#33cc66'
-    this.cycleText = 'Ciclo ' + p.n + ' di ' + this.config.cycles
-    this.timeText = timer.clock(this.state.end - now)
-  },
-
-  finish() {
-    this.halt()
-    this.phaseText = 'Fine'
-    this.color = '#ffffff'
-    this.timeText = '00:00'
-    this.pauseLabel = 'Ripeti'
-    this.stopLabel = 'Esci'
-    this.buzz('end')
+    this.$app.$def.start(this.config)
+    this.render()
   },
 
   toggle() {
-    if (this.pauseLabel === 'Ripeti') return this.start()
-    if (this.running) {
-      this.tick()
-      if (!this.running) return
-      this.left = this.state.end - Date.now()
-      this.halt()
-      this.pauseLabel = 'Riprendi'
-    } else {
-      this.state = { i: this.state.i, end: Date.now() + this.left }
-      this.run()
-    }
+    const app = this.$app.$def
+    const r = app.run
+    if (!r) return
+    if (r.done) app.start(r.config)
+    else if (r.left === null) app.pause()
+    else app.resume()
+    this.render()
   },
 
   stop() {
-    this.halt()
-    this.silence()
-    this.view = 'setup'
+    this.$app.$def.stop()
+    this.render()
   },
 
   keepOn(on) {
-    const failed = () => { if (on) this.warn = 'Schermo acceso non supportato' }
+    if (on === this.awake) return
+    this.awake = on
+    const failed = () => { if (on) this.screenWarn = 'Schermo acceso non supportato' }
     try {
       brightness.setKeepScreenOn({ keepScreenOn: on, fail: failed })
     } catch (e) {
@@ -183,50 +141,15 @@ export default {
     }
   },
 
-  silence() {
-    this.waits.forEach(clearTimeout)
-    this.waits = []
-    if (this.vibeId !== null) {
-      try { vibrator.stop(this.vibeId) } catch (e) {}
-      this.vibeId = null
-    }
-  },
-
-  buzz(kind) {
-    this.silence()
-    const b = BUZZ[kind]
-    const fallback = () => {
-      try {
-        b.modes.forEach((mode, n) => {
-          this.waits.push(setTimeout(() => vibrator.vibrate({ mode }), n * 800))
-        })
-      } catch (e) {
-        this.warn = 'Vibrazione non disponibile'
-      }
-    }
-    try {
-      vibrator.start({
-        duration: b.start[0],
-        interval: b.start[1],
-        count: b.start[2],
-        success: d => { this.vibeId = d.id },
-        fail: fallback
-      })
-    } catch (e) {
-      fallback()
-    }
-  },
-
   onShow() {
-    if (this.running) {
-      this.keepOn(true)
-      this.tick()
-    }
+    this.awake = false
+    this.$app.$def.tick()
+    this.render()
   },
 
   onDestroy() {
-    this.halt()
-    this.silence()
+    clearInterval(this.handle)
+    this.keepOn(false)
   }
 }
 </script>

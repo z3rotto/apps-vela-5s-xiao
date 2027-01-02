@@ -2,11 +2,20 @@
 
 Durata del lavoro, della pausa e numero di cicli (default 25 / 5 / 4), preset «25/5», «50/10» e «Prova» (10 s / 5 s / 2), avvio, pausa, stop. Vibrazioni diverse: lavoro (una lunga), pausa (due brevi), fine (tre). Le ultime impostazioni restano salvate. Dopo l'ultimo lavoro non c'è pausa.
 
-**Va tenuta aperta:** in background il timer non è garantito e non vibra. Se l'app viene solo sospesa, al ritorno dovrebbe riallinearsi (non provato); se la chiudi, il timer si perde.
+**Il tempo non si perde:** l'orario di fine fase è salvato. Riaprendo l'app vedi la fase e il tempo giusti, e se nel frattempo è finita una fase vibra subito.
+
+## Vibrazione ad app chiusa
+- Nella documentazione Vela non c'è un'API per sveglie, promemoria o notifiche.
+- L'unica strada documentata è il [background](https://iot.mi.com/vela/quickapp/en/guide/framework/other/background-running.html): `system.audio`, `system.request` o `system.geolocation` dichiarati e in uso. L'app suona un audio muto in ciclo mentre il timer gira (può interrompere la musica e consuma batteria).
+- **Non verificato:** in emulatore non si riesce a mandare l'app in background (i tasti non escono dall'app e aprirne una seconda manda in crash l'emulatore). L'autore di [WaterReminderWatch](https://github.com/LonelyTangzz/WaterReminderWatch) riferisce che su Watch S4 nessuna delle tre strade ha funzionato.
+
+## Schermo acceso
+«Schermo acceso non supportato» compare se `setKeepScreenOn` fallisce o lancia un'eccezione. Se l'orologio accetta la chiamata e la ignora, non compare nulla.
 
 ## Stato
-Provata solo nell'emulatore Vela 5.0, **non sull'orologio**.
-- In emulatore: impostazioni, ciclo completo, pausa/ripresa, stop, impostazioni conservate dopo il riavvio.
+Versione 1.1.0 provata solo nell'emulatore Vela 5.0.
+- In emulatore: impostazioni, ciclo completo, pausa/ripresa, stop, impostazioni e timer in corso conservati dopo il riavvio.
+- La versione 1.0.0 sull'orologio funziona ad app aperta (prova del titolare, 02/01/2027).
 - L'emulatore non ha `system.brightness`, quindi si vede l'avviso «Schermo acceso non supportato»; se sul S5 lo schermo resti acceso è da provare.
 - La vibrazione non è verificabile in emulatore.
 
@@ -15,7 +24,7 @@ Provata solo nell'emulatore Vela 5.0, **non sull'orologio**.
 cd timer-intervalli
 npm ci
 npm test
-npm run build   # -> dist/dev.esempio.timerintervalli.debug.1.0.0.rpk
+npm run build   # -> dist/dev.esempio.timerintervalli.debug.1.1.0.rpk
 HOME="$(realpath ../.vela-home)" node tools/prova-emulatore.js               # poi: ... persistenza
 ```
 Installazione: come [Ciao mondo](../docs/installare-sul-orologio.md), con Notify for Xiaomi.

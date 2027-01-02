@@ -40,10 +40,25 @@ function advance(state, list, now) {
   return { i, end }
 }
 
+// ripresa dallo stato salvato: come se non si fosse mai fermato. left = tempo residuo se era in pausa
+function restore(text, now) {
+  try {
+    const s = JSON.parse(text)
+    const config = parse(JSON.stringify(s.config))
+    const list = phases(config)
+    if (!Number.isInteger(s.i) || s.i < 0 || s.i >= list.length || !Number.isFinite(s.end)) return null
+    const left = Number.isFinite(s.left) ? s.left : null
+    const next = left === null ? advance(s, list, now) : { i: s.i, end: s.end }
+    return { config, list, i: next.i, end: next.end, left, changed: next.i !== s.i }
+  } catch (e) {
+    return null
+  }
+}
+
 function clock(ms) {
   const s = Math.ceil(ms / 1000)
   const two = n => (n < 10 ? '0' : '') + n
   return two(Math.floor(s / 60)) + ':' + two(s % 60)
 }
 
-module.exports = { DEFAULTS, parse, stepTime, phases, advance, clock }
+module.exports = { DEFAULTS, parse, stepTime, phases, advance, restore, clock }

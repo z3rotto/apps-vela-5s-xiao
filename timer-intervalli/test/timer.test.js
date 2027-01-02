@@ -17,4 +17,12 @@ assert.strictEqual(t.stepTime(600, 1), 900)
 assert.strictEqual(t.stepTime(600, -1), 540)
 assert.strictEqual(t.stepTime(60, -1), 60)
 assert.strictEqual(t.stepTime(10, 1), 60)
+const saved = o => JSON.stringify(Object.assign({ config: { work: 10, rest: 5, cycles: 2 }, i: 0, end: 10000, left: null }, o))
+assert.strictEqual(t.restore('', 0), null)
+assert.strictEqual(t.restore(saved({ i: 9 }), 0), null)
+assert.strictEqual(t.restore(saved(), 9000).changed, false)
+assert.strictEqual(t.restore(saved(), 12000).i, 1) // fase finita mentre era chiusa
+assert.strictEqual(t.restore(saved(), 12000).changed, true)
+assert.strictEqual(t.restore(saved(), 99000).i, 3) // tutto finito
+assert.strictEqual(t.restore(saved({ left: 4000 }), 99000).i, 0) // in pausa non avanza
 console.log('OK')

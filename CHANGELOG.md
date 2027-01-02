@@ -1,5 +1,9 @@
 # Changelog
 
+## Intervalli 1.1.0 (02/01/2027)
+- Il timer si basa sull'orario di fine fase salvato: riaprendo l'app è al punto giusto.
+- Tentativo di vibrazione in background con audio muto (non verificato).
+
 ## Banco prova 1.0.0 (02/01/2027)
 - Nuova app in `banco-prova/` e studio di 7 repo Vela.
 
