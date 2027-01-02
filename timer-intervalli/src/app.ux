@@ -4,6 +4,7 @@
 import storage from '@system.storage'
 import vibrator from '@system.vibrator'
 import audio from '@system.audio'
+import router from '@system.router'
 import brightness from '@system.brightness'
 import prompt from '@system.prompt'
 import notification from '@system.notification'
@@ -26,6 +27,9 @@ export default {
   warn: '',
   waking: false, // per 8 s la pagina non deve spegnere lo schermo
   notice: '', // esito della notifica di sistema, mostrato alla fine
+  away: 0, // cambi di fase avvenuti con la pagina non davanti
+  recalled: 0, // quante volte, richiamando la pagina, è tornata davanti
+  recalling: 0,
   seen: false, // evita la scritta mentre l'app si sta ancora aprendo
   visible: false, // lo tengono le pagine con onShow/onHide
 
@@ -46,6 +50,8 @@ export default {
   },
 
   start(config) {
+    this.away = 0
+    this.recalled = 0
     const list = timer.phases(config)
     this.run = { config, list, i: 0, end: Date.now() + list[0].sec * 1000, left: null }
     this.warn = ''
@@ -153,16 +159,20 @@ export default {
     try { audio.meta = { title: text, artist: 'Intervalli' } } catch (e) {}
     // con la pagina davanti la fase si legge già, e la scritta coprirebbe Pausa e Stop bloccando i tocchi
     if (this.seen && !this.visible) {
+      this.away++
+      // nessuna API documentata porta l'app davanti: si tenta ricaricando la pagina, e onShow dirà se è servito
+      this.recalling = Date.now()
+      try { router.replace({ uri: 'pages/index' }) } catch (e) {}
       try { prompt.showToast({ message: text, duration: 3000 }) } catch (e) {}
     }
     // API non documentata su Vela: se sul S5 c'è, la usiamo
-    if (!notification) this.notice = 'Notifiche: assenti'
+    if (!notification) this.notice = 'Notif. no'
     else {
       try {
         notification.show({ contentTitle: 'Intervalli', contentText: text })
-        this.notice = 'Notifiche: chiamata inviata'
+        this.notice = 'Notif. inviata'
       } catch (e) {
-        this.notice = 'Notifiche: ' + e.message
+        this.notice = 'Notif. errore: ' + e.message
       }
     }
     clearTimeout(wake)

@@ -1,5 +1,9 @@
 # Changelog
 
+## Intervalli 1.2.1 (02/01/2027)
+- Fuori dalla pagina prova anche a ricaricarla (`router.replace`) per riportare l'app davanti.
+- La schermata «Fine» riporta: notifica di sistema, cambi di fase a pagina nascosta, ritorni davanti.
+
 ## Intervalli 1.2.0 (02/01/2027)
 - A ogni cambio di fase: fase come titolo dell'audio, tentativo di accendere lo schermo e, fuori dalla pagina, scritta a comparsa.
 - Notifica di sistema: non documentata e assente nell'emulatore; sul S5 da provare (l'esito compare alla fine).
