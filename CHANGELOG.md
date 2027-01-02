@@ -1,5 +1,8 @@
 # Changelog
 
+## Intervalli 1.0.0 (02/01/2027)
+- Nuova app in `timer-intervalli/`: timer lavoro/pausa con vibrazione, preset e impostazioni salvate.
+
 ## 1.2.0 (28/12/2026)
 - Pagina Audio: registra 5 secondi e riascolta.
 - Versione minima di piattaforma abbassata da 1200 a 1000.

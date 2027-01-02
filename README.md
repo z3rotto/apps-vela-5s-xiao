@@ -10,6 +10,8 @@ Mini app (quick app Xiaomi Vela) per lo Xiaomi Watch S5 46 mm globale. Progetto 
 
 Il 02/01/2027 il titolare ha installato il rpk debug 1.2.0 sul suo Watch S5 (firmware 3.220.063) con Notify for Xiaomi, file da Download: «installata e funziona». Verificata sull'orologio anche la pagina Audio: la registrazione si sente e compare «Fine riproduzione».
 
+`timer-intervalli/`, versione 1.0.0: timer lavoro/pausa con vibrazione ([dettagli](timer-intervalli/README.md)); provato solo in emulatore.
+
 ## Compilare
 Serve Node.js (usato: 24).
 ```bash

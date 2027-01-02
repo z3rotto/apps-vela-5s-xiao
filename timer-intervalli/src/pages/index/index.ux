@@ -1,0 +1,345 @@
+<template>
+  <div class="page">
+    <div class="view" if="{{ view === 'setup' }}">
+      <input class="preset" style="left: 90px;" type="button" value="25/5" onclick="preset(1500, 300, 4)" />
+      <input class="preset" style="left: 192px;" type="button" value="50/10" onclick="preset(3000, 600, 2)" />
+      <input class="preset" style="left: 294px;" type="button" value="Prova" onclick="preset(10, 5, 2)" />
+
+      <input class="step" style="left: 60px; top: 118px;" type="button" value="-" onclick="change('work', -1)" />
+      <text class="value" style="top: 118px;">Lavoro {{ workText }}</text>
+      <input class="step" style="left: 356px; top: 118px;" type="button" value="+" onclick="change('work', 1)" />
+
+      <input class="step" style="left: 60px; top: 192px;" type="button" value="-" onclick="change('rest', -1)" />
+      <text class="value" style="top: 192px;">Pausa {{ restText }}</text>
+      <input class="step" style="left: 356px; top: 192px;" type="button" value="+" onclick="change('rest', 1)" />
+
+      <input class="step" style="left: 60px; top: 266px;" type="button" value="-" onclick="change('cycles', -1)" />
+      <text class="value" style="top: 266px;">Cicli {{ cycles }}</text>
+      <input class="step" style="left: 356px; top: 266px;" type="button" value="+" onclick="change('cycles', 1)" />
+
+      <input class="start" type="button" value="Avvia" onclick="start" />
+    </div>
+
+    <div class="view" if="{{ view === 'run' }}">
+      <text class="phase" style="color: {{ color }};">{{ phaseText }}</text>
+      <text class="time">{{ timeText }}</text>
+      <text class="cycle">{{ cycleText }}</text>
+      <text class="warn">{{ warn }}</text>
+      <input class="half" style="left: 90px;" type="button" value="{{ pauseLabel }}" onclick="toggle" />
+      <input class="half stop" style="left: 250px;" type="button" value="{{ stopLabel }}" onclick="stop" />
+    </div>
+  </div>
+</template>
+
+<script>
+// Il tempo si calcola da Date.now(): se l'app viene sospesa, al ritorno si riallinea
+import storage from '@system.storage'
+import vibrator from '@system.vibrator'
+import brightness from '@system.brightness'
+import timer from '../../common/timer.js'
+
+// [durata ms, intervallo ms, ripetizioni] e ripiego con vibrate(): lavoro, pausa, fine
+const BUZZ = {
+  work: { start: [900, 100, 1], modes: ['long'] },
+  rest: { start: [200, 200, 2], modes: ['short', 'short'] },
+  end: { start: [700, 300, 3], modes: ['long', 'long', 'long'] }
+}
+
+export default {
+  private: {
+    view: 'setup',
+    workText: '',
+    restText: '',
+    cycles: 4,
+    phaseText: '',
+    color: '#ff6900',
+    timeText: '',
+    cycleText: '',
+    pauseLabel: 'Pausa',
+    stopLabel: 'Stop',
+    warn: ''
+  },
+
+  onInit() {
+    this.running = false
+    this.handle = null
+    this.waits = []
+    this.vibeId = null
+    this.apply(timer.parse(''))
+    storage.get({
+      key: 'config',
+      success: data => { if (this.view === 'setup' && !this.touched) this.apply(timer.parse(data)) }
+    })
+  },
+
+  apply(c) {
+    this.config = c
+    const text = s => (s < 60 ? s + ' s' : s / 60 + ' min')
+    this.workText = text(c.work)
+    this.restText = text(c.rest)
+    this.cycles = c.cycles
+  },
+
+  save() {
+    storage.set({
+      key: 'config',
+      value: JSON.stringify(this.config),
+      fail: () => { this.warn = 'Impostazioni non salvate' }
+    })
+  },
+
+  preset(work, rest, cycles) {
+    this.touched = true
+    this.apply({ work, rest, cycles })
+    this.save()
+  },
+
+  change(key, dir) {
+    const c = this.config
+    const next = { work: c.work, rest: c.rest, cycles: c.cycles }
+    next[key] = key === 'cycles' ? Math.min(20, Math.max(1, c.cycles + dir)) : timer.stepTime(c[key], dir)
+    this.preset(next.work, next.rest, next.cycles)
+  },
+
+  start() {
+    this.warn = ''
+    this.save()
+    this.list = timer.phases(this.config)
+    this.state = { i: 0, end: Date.now() + this.list[0].sec * 1000 }
+    this.view = 'run'
+    this.stopLabel = 'Stop'
+    this.run()
+    this.buzz('work')
+  },
+
+  run() {
+    this.running = true
+    this.pauseLabel = 'Pausa'
+    this.keepOn(true)
+    this.show(Date.now())
+    this.handle = setInterval(() => this.tick(), 250)
+  },
+
+  halt() {
+    this.running = false
+    clearInterval(this.handle)
+    this.keepOn(false)
+  },
+
+  tick() {
+    const now = Date.now()
+    const next = timer.advance(this.state, this.list, now)
+    const changed = next.i !== this.state.i
+    this.state = next
+    if (next.i >= this.list.length) return this.finish()
+    this.show(now)
+    if (changed) this.buzz(this.list[next.i].type)
+  },
+
+  show(now) {
+    const p = this.list[this.state.i]
+    this.phaseText = p.type === 'work' ? 'Lavoro' : 'Pausa'
+    this.color = p.type === 'work' ? '#ff6900' : '#33cc66'
+    this.cycleText = 'Ciclo ' + p.n + ' di ' + this.config.cycles
+    this.timeText = timer.clock(this.state.end - now)
+  },
+
+  finish() {
+    this.halt()
+    this.phaseText = 'Fine'
+    this.color = '#ffffff'
+    this.timeText = '00:00'
+    this.pauseLabel = 'Ripeti'
+    this.stopLabel = 'Esci'
+    this.buzz('end')
+  },
+
+  toggle() {
+    if (this.pauseLabel === 'Ripeti') return this.start()
+    if (this.running) {
+      this.tick()
+      if (!this.running) return
+      this.left = this.state.end - Date.now()
+      this.halt()
+      this.pauseLabel = 'Riprendi'
+    } else {
+      this.state = { i: this.state.i, end: Date.now() + this.left }
+      this.run()
+    }
+  },
+
+  stop() {
+    this.halt()
+    this.silence()
+    this.view = 'setup'
+  },
+
+  keepOn(on) {
+    const failed = () => { if (on) this.warn = 'Schermo acceso non supportato' }
+    try {
+      brightness.setKeepScreenOn({ keepScreenOn: on, fail: failed })
+    } catch (e) {
+      failed()
+    }
+  },
+
+  silence() {
+    this.waits.forEach(clearTimeout)
+    this.waits = []
+    if (this.vibeId !== null) {
+      try { vibrator.stop(this.vibeId) } catch (e) {}
+      this.vibeId = null
+    }
+  },
+
+  buzz(kind) {
+    this.silence()
+    const b = BUZZ[kind]
+    const fallback = () => {
+      try {
+        b.modes.forEach((mode, n) => {
+          this.waits.push(setTimeout(() => vibrator.vibrate({ mode }), n * 800))
+        })
+      } catch (e) {
+        this.warn = 'Vibrazione non disponibile'
+      }
+    }
+    try {
+      vibrator.start({
+        duration: b.start[0],
+        interval: b.start[1],
+        count: b.start[2],
+        success: d => { this.vibeId = d.id },
+        fail: fallback
+      })
+    } catch (e) {
+      fallback()
+    }
+  },
+
+  onShow() {
+    if (this.running) {
+      this.keepOn(true)
+      this.tick()
+    }
+  },
+
+  onDestroy() {
+    this.halt()
+    this.silence()
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 480px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.view {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 480px;
+  height: 480px;
+}
+
+.preset {
+  position: absolute;
+  top: 44px;
+  width: 96px;
+  height: 60px;
+  border-radius: 30px;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.step {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 40px;
+}
+
+.value {
+  position: absolute;
+  left: 128px;
+  width: 224px;
+  height: 64px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.start {
+  position: absolute;
+  left: 120px;
+  top: 344px;
+  width: 240px;
+  height: 80px;
+  border-radius: 40px;
+  background-color: #ff6900;
+  color: #000000;
+  font-size: 34px;
+}
+
+.phase {
+  position: absolute;
+  left: 90px;
+  top: 50px;
+  width: 300px;
+  text-align: center;
+  font-size: 44px;
+}
+
+.time {
+  position: absolute;
+  left: 20px;
+  top: 120px;
+  width: 440px;
+  text-align: center;
+  font-size: 128px;
+  color: #ffffff;
+}
+
+.cycle {
+  position: absolute;
+  left: 90px;
+  top: 268px;
+  width: 300px;
+  text-align: center;
+  font-size: 30px;
+  color: #aaaaaa;
+}
+
+.warn {
+  position: absolute;
+  left: 60px;
+  top: 308px;
+  width: 360px;
+  text-align: center;
+  font-size: 22px;
+  color: #ffcc00;
+}
+
+.half {
+  position: absolute;
+  top: 344px;
+  width: 140px;
+  height: 80px;
+  border-radius: 40px;
+  background-color: #ff6900;
+  color: #000000;
+  font-size: 28px;
+}
+
+.stop {
+  background-color: #cccccc;
+}
+</style>
