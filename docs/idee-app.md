@@ -23,7 +23,7 @@ Esiti del titolare del 02/01/2027. «Confermata» = provata sul suo orologio.
 ## Fattibili subito, con le sole API confermate
 | Idea (numero nella tabella sotto) | API confermate che usa |
 |---|---|
-| **Biglietto da visita con QR** (2), la prossima consigliata: piccola e offline. Mostra il tuo contatto, non trasferisce quelli del telefono; i dati personali non vanno nel repo pubblico | `qrcode`, `storage` |
+| **Biglietto da visita con QR** (2): **fatto** (`biglietto-qr/`), provato solo in emulatore. Mostra il tuo contatto, non trasferisce quelli del telefono; i dati personali non vanno nel repo pubblico | `qrcode`, `storage` |
 | **Note vocali** (3): lista di più registrazioni | `record`, `audio`, `file` |
 | **Bussola e quota** (8) | `sensor` |
 | **Lista spesa / checklist** (4), **segnapunti** (5), **flashcard** (6), **appunti da leggere** (7) | `storage`, `file`, `vibrator` |

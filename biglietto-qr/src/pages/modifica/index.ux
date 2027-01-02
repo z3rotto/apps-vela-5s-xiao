@@ -2,6 +2,7 @@
   <div class="page">
     <div class="view" if="{{ !field }}">
       <input class="row" for="{{ rows }}" style="top: {{ $item.top }}px;" type="button" value="{{ $item.label }}" onclick="open($item.key)" />
+      <text class="warn">{{ warn }}</text>
       <input class="done" type="button" value="Fine" onclick="back" />
     </div>
     <div class="view" if="{{ field }}">
@@ -32,6 +33,7 @@ const SETS = [
 export default {
   private: {
     field: '',
+    warn: '',
     rows: [],
     keys: [],
     text: '',
@@ -46,8 +48,10 @@ export default {
   },
 
   list() {
-    this.rows = Object.keys(NAMES).map((key, i) => ({ key, top: 64 + i * 72, label: NAMES[key] + ': ' + (this.data[key] || '—') }))
+    this.rows = Object.keys(NAMES).map((key, i) => ({ key, top: 64 + i * 72, label: NAMES[key] + ': ' + this.short(this.data[key] || '—') }))
   },
+
+  short(t) { return t.length > 15 ? t.slice(0, 14) + '…' : t },
 
   open(key) {
     this.text = this.data[key]
@@ -71,7 +75,7 @@ export default {
   },
 
   type(c) {
-    if (this.text.length >= 60) return
+    if (this.text.length >= 40) return // oltre, il QR diventa troppo fitto per essere inquadrato
     this.text += c
     // la maiuscola automatica del nome vale per una lettera
     if (this.upper) {
@@ -98,7 +102,8 @@ export default {
 
   confirm() {
     this.data[this.field] = this.text.trim()
-    storage.set({ key: 'dati', value: JSON.stringify(this.data) })
+    this.warn = ''
+    storage.set({ key: 'dati', value: JSON.stringify(this.data), fail: () => { this.warn = 'Non salvato' } })
     this.field = ''
     this.list()
   },
@@ -131,6 +136,16 @@ export default {
   background-color: #333333;
   color: #ffffff;
   font-size: 24px;
+}
+
+.warn {
+  position: absolute;
+  left: 90px;
+  top: 24px;
+  width: 300px;
+  text-align: center;
+  font-size: 24px;
+  color: #ffcc00;
 }
 
 .done {

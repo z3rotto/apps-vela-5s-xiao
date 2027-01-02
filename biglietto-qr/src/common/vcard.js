@@ -21,7 +21,7 @@ function vcard(d) {
   // l'ultima parola è il cognome
   const parts = v.nome.split(/\s+/)
   const cognome = parts.length > 1 ? parts.pop() : ''
-  const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + esc(cognome) + ';' + esc(parts.join(' ')) + ';;;', 'FN:' + esc(v.nome)]
+  const lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + esc(cognome) + ';' + esc(parts.join(' ')) + ';;;', 'FN:' + esc(v.nome || v.posta || v.telefono || v.sito)] // FN è obbligatorio in vCard 3.0
   if (v.telefono) lines.push('TEL;TYPE=CELL:' + esc(v.telefono))
   if (v.posta) lines.push('EMAIL:' + esc(v.posta))
   if (v.sito) lines.push('URL:' + v.sito)

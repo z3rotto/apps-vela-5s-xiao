@@ -32,7 +32,9 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
       const low=ch.toLowerCase(); const target=sets[set].includes(low)?set:sets.findIndex(s=>s.includes(low));
       while(set!==target){await fn(0); set=(set+1)%3;}
       const i=sets[set].indexOf(low); await tap(83+52*(i%7),144+60*Math.floor(i/7),350); } };
-    const field=async(n,text,start)=>{ await tap(240,95+72*n,1200); set=start; await typeText(text); await shot('tastiera-'+n+'.png'); await fn(4); await sleep(800); };
+    // i dati restano anche reinstallando: prima si svuota il campo, poi si riapre
+    const clear=async n=>{ await tap(240,95+72*n,1000); for(let k=0;k<62;k++) await tap(298,390,60); await fn(4); await sleep(600); };
+    const field=async(n,text,start)=>{ await clear(n); await tap(240,95+72*n,1200); set=start; await typeText(text); await shot('tastiera-'+n+'.png'); await fn(4); await sleep(800); };
     if(again){ await shot('5-riavvio.png'); await hold(); await shot('6-tocco-lungo-sul-qr.png'); }
     else {
       await shot('1-vuoto.png');
@@ -40,7 +42,7 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
       await field(0,'nicolò prova',0);     // la prima lettera esce maiuscola da sola
       await field(1,'+390600000',1);
       await field(2,'prova@esempio.it',0);
-      await shot('3-campi.png');
+      await clear(3); await shot('3-campi.png');
       await tap(240,397,3000); await shot('4-qr.png');
     }
     console.log('SCREENSHOT OK');
