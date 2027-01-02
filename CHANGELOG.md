@@ -1,5 +1,8 @@
 # Changelog
 
+## Biglietto 1.0.0 (02/01/2027)
+- Nuova app in `biglietto-qr/`: contatto vCard come QR, dati inseriti sull'orologio.
+
 ## Intervalli 1.1.0 (02/01/2027)
 - Il timer si basa sull'orario di fine fase salvato: riaprendo l'app è al punto giusto.
 - Tentativo di vibrazione in background con audio muto (non verificato).

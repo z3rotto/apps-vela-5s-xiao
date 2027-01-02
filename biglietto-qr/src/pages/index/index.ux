@@ -1,0 +1,74 @@
+<template>
+  <div class="page" onlongpress="edit">
+    <div class="box" if="{{ value }}" onlongpress="edit">
+      <qrcode class="qr" value="{{ value }}" onlongpress="edit"></qrcode>
+    </div>
+    <text class="hint" if="{{ !value }}" onlongpress="edit">Tieni premuto per inserire i tuoi dati</text>
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import storage from '@system.storage'
+import brightness from '@system.brightness'
+import card from '../../common/vcard.js'
+
+export default {
+  private: {
+    value: ''
+  },
+
+  onShow() {
+    this.leaving = false
+    storage.get({ key: 'dati', success: text => { this.value = card.vcard(card.parse(text)) } })
+    this.keepOn(true)
+  },
+
+  onHide() { this.keepOn(false) },
+
+  // schermo acceso mentre qualcuno inquadra
+  keepOn(on) {
+    try { brightness.setKeepScreenOn({ keepScreenOn: on }) } catch (e) {}
+  },
+
+  edit() {
+    // l'evento può arrivare sia dal QR sia dallo sfondo
+    if (this.leaving) return
+    this.leaving = true
+    router.push({ uri: 'pages/modifica' })
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 480px;
+  height: 480px;
+  justify-content: center;
+  align-items: center;
+  background-color: #000000;
+}
+
+.box {
+  width: 336px;
+  height: 336px;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+.qr {
+  width: 296px;
+  height: 296px;
+  color: #000000;
+  background-color: #ffffff;
+}
+
+.hint {
+  width: 340px;
+  height: 120px;
+  text-align: center;
+  font-size: 32px;
+  color: #ffffff;
+}
+</style>

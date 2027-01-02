@@ -1,0 +1,183 @@
+<template>
+  <div class="page">
+    <div class="view" if="{{ !field }}">
+      <input class="row" for="{{ rows }}" style="top: {{ $item.top }}px;" type="button" value="{{ $item.label }}" onclick="open($item.key)" />
+      <input class="done" type="button" value="Fine" onclick="back" />
+    </div>
+    <div class="view" if="{{ field }}">
+      <text class="typed">{{ shown }}</text>
+      <input class="key" for="{{ keys }}" style="left: {{ $item.x }}px; top: {{ $item.y }}px;" type="button" value="{{ $item.c }}" onclick="type($item.c)" />
+      <input class="fn" style="left: 90px;" type="button" value="{{ nextLabel }}" onclick="next" />
+      <input class="fn" style="left: 150px;" type="button" value="Aa" onclick="shift" />
+      <input class="fn" style="left: 210px;" type="button" value="spz" onclick="type(' ')" />
+      <input class="fn" style="left: 270px;" type="button" value="canc" onclick="erase" />
+      <input class="fn ok" style="left: 330px;" type="button" value="OK" onclick="confirm" />
+    </div>
+  </div>
+</template>
+
+<script>
+// Tastiera minima: l'orologio non ha un campo di testo proprio
+import router from '@system.router'
+import storage from '@system.storage'
+import card from '../../common/vcard.js'
+
+const NAMES = { nome: 'Nome', telefono: 'Telefono', posta: 'Posta', sito: 'Sito' }
+const SETS = [
+  { label: 'abc', chars: 'abcdefghijklmnopqrstuvwxyz.@' },
+  { label: '123', chars: '0123456789+-_./:@&()#,;!?=%*' },
+  { label: 'àè', chars: "àèéìòùçäöüñß'’.-" }
+]
+
+export default {
+  private: {
+    field: '',
+    rows: [],
+    keys: [],
+    text: '',
+    shown: '',
+    nextLabel: '123'
+  },
+
+  onInit() {
+    this.data = card.parse('')
+    this.list()
+    storage.get({ key: 'dati', success: t => { this.data = card.parse(t); this.list() } })
+  },
+
+  list() {
+    this.rows = Object.keys(NAMES).map((key, i) => ({ key, top: 64 + i * 72, label: NAMES[key] + ': ' + (this.data[key] || '—') }))
+  },
+
+  open(key) {
+    this.text = this.data[key]
+    this.upper = key === 'nome' && !this.text
+    this.set = key === 'telefono' ? 1 : 0
+    this.field = key
+    this.draw()
+    this.echo()
+  },
+
+  draw() {
+    const chars = SETS[this.set].chars.split('')
+    this.keys = chars.map((c, i) => ({ c: this.upper ? c.toUpperCase() : c, x: 58 + (i % 7) * 52, y: 116 + Math.floor(i / 7) * 60 }))
+    this.nextLabel = SETS[(this.set + 1) % SETS.length].label
+  },
+
+  echo() {
+    // si vede la coda del testo, dove si sta scrivendo
+    const t = this.text || NAMES[this.field]
+    this.shown = t.length > 18 ? '…' + t.slice(-18) : t
+  },
+
+  type(c) {
+    if (this.text.length >= 60) return
+    this.text += c
+    // la maiuscola automatica del nome vale per una lettera
+    if (this.upper) {
+      this.upper = false
+      this.draw()
+    }
+    this.echo()
+  },
+
+  erase() {
+    this.text = this.text.slice(0, -1)
+    this.echo()
+  },
+
+  shift() {
+    this.upper = !this.upper
+    this.draw()
+  },
+
+  next() {
+    this.set = (this.set + 1) % SETS.length
+    this.draw()
+  },
+
+  confirm() {
+    this.data[this.field] = this.text.trim()
+    storage.set({ key: 'dati', value: JSON.stringify(this.data) })
+    this.field = ''
+    this.list()
+  },
+
+  back() { router.back() }
+}
+</script>
+
+<style>
+.page {
+  width: 480px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.view {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 480px;
+  height: 480px;
+}
+
+.row {
+  position: absolute;
+  left: 60px;
+  width: 360px;
+  height: 62px;
+  border-radius: 31px;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.done {
+  position: absolute;
+  left: 160px;
+  top: 364px;
+  width: 160px;
+  height: 66px;
+  border-radius: 33px;
+  background-color: #ff6900;
+  color: #000000;
+  font-size: 28px;
+}
+
+.typed {
+  position: absolute;
+  left: 90px;
+  top: 50px;
+  width: 300px;
+  text-align: center;
+  font-size: 30px;
+  color: #ff6900;
+}
+
+.key {
+  position: absolute;
+  width: 50px;
+  height: 56px;
+  border-radius: 10px;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.fn {
+  position: absolute;
+  top: 362px;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background-color: #555555;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.ok {
+  background-color: #ff6900;
+  color: #000000;
+}
+</style>
