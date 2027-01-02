@@ -20,10 +20,10 @@ Esiti del titolare del 02/01/2027. «Confermata» = provata sul suo orologio.
 | Bussola (`sensor`) | Confermata |
 | Pressione (`sensor`) | Confermata |
 | Registrazione e riascolto (`record`, `audio`) | Confermata (pagina Audio) |
-| Telefono (`interconnect`) | Riferito ok senza il testo: al massimo l'API risponde; **scambio di messaggi non provato** |
-| Rete (`fetch`) | Nessun esito (resta in attesa) |
-| GPS (`geolocation`) | Nessun esito (resta in attesa) |
-| Bluetooth (`bluetooth.ble`) | Nessun esito (resta in attesa) |
+| Telefono (`interconnect`) | Riferito ok senza il testo (non riportato nell'ultima prova): al massimo l'API risponde; **scambio di messaggi non provato** |
+| Rete (`fetch`) | **Da capire:** errore 35 «ssl connect error» su https://example.com (quindi una via di rete sembra esserci) |
+| GPS (`geolocation`) | **No:** errore 204 «get location time out» |
+| Bluetooth (`bluetooth.ble`) | Confermata la **scansione** (10 s, 2 dispositivi); collegamento non provato |
 
 ## In breve
 

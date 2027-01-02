@@ -28,7 +28,7 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
     await shot('0-elenco.png');
     for(let i=0;i<names.length;i++){
       await tap(...at(i),2000);
-      await tap(240,370,['gps','ble','rete','telefono','bussola'].includes(names[i])?13000:6000); // Prova
+      await tap(240,370,names[i]==='rete'?65000:['gps','ble','telefono','bussola'].includes(names[i])?13000:6000); // Prova
       await shot((i+1)+'-'+names[i]+'.png');
       if(names[i]==='vibrazione'){ await tap(180,304); await shot('1b-risposta-si.png'); }
       await tap(240,433,2000); // Indietro

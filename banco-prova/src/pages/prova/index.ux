@@ -89,7 +89,7 @@ export default {
   width: 380px;
   height: 150px;
   text-align: center;
-  font-size: 26px;
+  font-size: 22px;
   color: #ffffff;
 }
 

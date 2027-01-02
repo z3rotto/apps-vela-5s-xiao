@@ -12,7 +12,9 @@ Non mostra coordinate GPS, né nomi o indirizzi Bluetooth.
 
 Il titolare usa solo Notify for Xiaomi: «Rete» e «Telefono» vanno provate con Notify collegato (`fetch` e `interconnect` via Mi Fitness non sono disponibili).
 
-**Sul Watch S5** (3.220.063, solo Notify, 02/01/2027): confermate vibrazione, schermo, storage, file, QR, bussola, pressione; «Telefono» riferito ok senza testo; Rete, GPS e Bluetooth restano in attesa.
+**Sul Watch S5** (3.220.063, solo Notify, 02/01/2027): confermate vibrazione, schermo, storage, file, QR, bussola, pressione; «Telefono» riferito ok senza testo; Bluetooth ok (scansione, 2 dispositivi); GPS errore 204 (tempo scaduto); Rete errore 35 «ssl connect error».
+
+Dalla 1.1.0 «Rete» fa tre richieste (https, http, https di un altro dominio). In emulatore una risposta vuota (`https://www.google.com/generate_204`) ha mandato in crash il sistema: non usata.
 
 L'emulatore non dice nulla sull'orologio: «Telefono» senza app Android compagna può al massimo mostrare che l'API risponde.
 

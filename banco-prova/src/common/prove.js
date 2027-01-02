@@ -86,9 +86,25 @@ export default [
     }
   },
   {
-    id: 'rete', nome: 'Rete', sec: 30,
+    // tre richieste per distinguere: nessuna rete, solo TLS che fallisce, o certificato di un dominio
+    id: 'rete', nome: 'Rete', sec: 70,
     run(fine) {
-      fetch.fetch({ url: 'https://example.com', responseType: 'text', success: r => fine('ok: HTTP ' + r.code + ', ' + String(r.data).length + ' caratteri'), fail: ko(fine) })
+      const urls = [['https example', 'https://example.com'], ['http example', 'http://example.com'], ['https altro', 'https://letsencrypt.org/robots.txt']]
+      const righe = []
+      const prossima = () => {
+        if (righe.length === urls.length) return fine(righe.join('\n'))
+        const nome = urls[righe.length][0]
+        const url = urls[righe.length][1]
+        esito.una(
+          chiudi => fetch.fetch({ url, responseType: 'text', success: r => chiudi('ok HTTP ' + r.code), fail: (d, c) => chiudi(errore(d, c).replace('errore ', 'err ')) }),
+          20,
+          testo => {
+            righe.push(nome + ': ' + testo)
+            prossima()
+          }
+        )
+      }
+      prossima()
     }
   },
   {
