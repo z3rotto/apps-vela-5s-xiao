@@ -11,6 +11,9 @@ Durata del lavoro, della pausa e numero di cicli (default 25 / 5 / 4), preset «
 
 In `moto-nav-hud`, sul S5 con firmware 3.222.007, una versione dell'app si congelava a schermo spento; in una prova breve successiva (circa 60 s, con un collegamento Bluetooth attivo) no. Non dice se valga per un timer senza Bluetooth ([DEVLOG](https://github.com/ThanhNg224/moto-nav-hud/blob/HEAD/docs/DEVLOG.md)). Anche l'elenco cinese delle API non ha sveglie né promemoria.
 
+## Avviso di fase (1.2.0)
+**Notifiche:** sul firmware dell'emulatore Vela 5.0 `@system.notification` **non esiste** (`can not find feature: system.notification`, `typeof notification` = `undefined`; non è fra le feature registrate nell'immagine `nuttx`), la documentazione delle API non la elenca e nessuno dei 7 repo studiati la usa. Sul S5 (fw 3.220.063) non è stata provata a parte. Ripieghi in Intervalli 1.2.0, a ogni cambio di fase: `prompt.showToast` (visto in emulatore con l'app aperta), `audio.meta` con la fase come titolo (forse visibile nel controllo musica dell'orologio) e `brightness.setKeepScreenOn(true)` per 8 s (forse accende lo schermo). **In background nessuno dei tre è verificato.**
+
 ## Schermo acceso
 «Schermo acceso non supportato» compare se `setKeepScreenOn` fallisce o lancia un'eccezione. Se l'orologio accetta la chiamata e la ignora, non compare nulla.
 
@@ -26,7 +29,7 @@ Versione 1.1.0 provata solo nell'emulatore Vela 5.0.
 cd timer-intervalli
 npm ci
 npm test
-npm run build   # -> dist/dev.esempio.timerintervalli.debug.1.1.0.rpk
+npm run build   # -> dist/dev.esempio.timerintervalli.debug.1.2.0.rpk
 HOME="$(realpath ../.vela-home)" node tools/prova-emulatore.js               # poi: ... persistenza
 ```
 Installazione: come [Ciao mondo](../docs/installare-sul-orologio.md), con Notify for Xiaomi.

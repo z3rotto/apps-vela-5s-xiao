@@ -28,6 +28,9 @@ Esiti del titolare del 02/01/2027. «Confermata» = provata sul suo orologio.
 ## Background
 **Background confermato sul S5** (3.220.063, Intervalli 1.1.0, esito del titolare del 02/01/2027): con `system.audio` dichiarato in `config.background.features` nel manifest e un audio muto in ciclo (`audio.loop`), con il motore in `app.ux`, l'app continua a funzionare in background. Vale da riusare nelle prossime app. Non riportati: durata massima, consumo di batteria, effetto sulla musica. Codice: `timer-intervalli/src/app.ux`.
 
+## Notifiche
+**Notifiche:** sul firmware dell'emulatore Vela 5.0 `@system.notification` **non esiste** (`can not find feature: system.notification`, `typeof notification` = `undefined`; non è fra le feature registrate nell'immagine `nuttx`), la documentazione delle API non la elenca e nessuno dei 7 repo studiati la usa. Sul S5 (fw 3.220.063) non è stata provata a parte. Ripieghi in Intervalli 1.2.0, a ogni cambio di fase: `prompt.showToast` (visto in emulatore con l'app aperta), `audio.meta` con la fase come titolo (forse visibile nel controllo musica dell'orologio) e `brightness.setKeepScreenOn(true)` per 8 s (forse accende lo schermo). **In background nessuno dei tre è verificato.**
+
 ## In breve
 
 1. **BLE sul S5:** solo `moto-nav-hud` lo fa funzionare (dichiarato, S5 46 mm, firmware **3.222.007**, non il nostro 3.220.063): scansione con `filters: [{}]` e UUID confrontato nel codice.

@@ -142,12 +142,18 @@ export default {
   },
 
   onShow() {
+    this.$app.$def.visible = true
     this.awake = false
     this.$app.$def.tick()
     this.render()
   },
 
+  onHide() {
+    this.$app.$def.visible = false
+  },
+
   onDestroy() {
+    this.$app.$def.visible = false
     clearInterval(this.handle)
     this.keepOn(false)
   }

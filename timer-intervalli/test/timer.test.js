@@ -25,4 +25,7 @@ assert.strictEqual(t.restore(saved(), 12000).i, 1) // fase finita mentre era chi
 assert.strictEqual(t.restore(saved(), 12000).changed, true)
 assert.strictEqual(t.restore(saved(), 99000).i, 3) // tutto finito
 assert.strictEqual(t.restore(saved({ left: 4000 }), 99000).i, 0) // in pausa non avanza
+assert.strictEqual(t.label({ type: 'rest', sec: 60 }), 'Pausa, 1 min')
+assert.strictEqual(t.label({ type: 'work', sec: 10 }), 'Lavoro, 10 s')
+assert.strictEqual(t.label(undefined), 'Fine')
 console.log('OK')

@@ -61,4 +61,10 @@ function clock(ms) {
   return two(Math.floor(s / 60)) + ':' + two(s % 60)
 }
 
-module.exports = { DEFAULTS, parse, stepTime, phases, advance, restore, clock }
+// testo da mostrare a ogni cambio di fase; p assente = timer finito
+function label(p) {
+  if (!p) return 'Fine'
+  return (p.type === 'work' ? 'Lavoro, ' : 'Pausa, ') + (p.sec < 60 ? p.sec + ' s' : p.sec / 60 + ' min')
+}
+
+module.exports = { DEFAULTS, parse, stepTime, phases, advance, restore, clock, label }

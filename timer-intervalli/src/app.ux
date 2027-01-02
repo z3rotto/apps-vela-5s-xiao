@@ -4,6 +4,8 @@
 import storage from '@system.storage'
 import vibrator from '@system.vibrator'
 import audio from '@system.audio'
+import brightness from '@system.brightness'
+import prompt from '@system.prompt'
 import timer from './common/timer.js'
 
 // [durata ms, intervallo ms, ripetizioni] e ripiego con vibrate(): lavoro, pausa, fine
@@ -16,10 +18,12 @@ let handle = null
 let quiet = null
 let waits = []
 let vibeId = null
+let wake = null
 
 export default {
   run: null, // { config, list, i, end, left, done }
   warn: '',
+  visible: false, // lo tengono le pagine con onShow/onHide
 
   onCreate() {
     storage.get({
@@ -136,8 +140,26 @@ export default {
     }
   },
 
+  // l'orologio non ha un'API di notifica: scritta a schermo, titolo sull'audio e tentativo di accenderlo
+  announce() {
+    const r = this.run
+    if (!r) return
+    const text = timer.label(r.done ? undefined : r.list[r.i])
+    console.log('[intervalli] avviso ' + text)
+    try { audio.meta = { title: text, artist: 'Intervalli' } } catch (e) {}
+    try { prompt.showToast({ message: text, duration: 5000 }) } catch (e) {}
+    clearTimeout(wake)
+    try { brightness.setKeepScreenOn({ keepScreenOn: true }) } catch (e) {}
+    wake = setTimeout(() => {
+      // con la pagina visibile e il timer in corso lo schermo deve restare acceso
+      if (this.visible && this.run && !this.run.done && this.run.left === null) return
+      try { brightness.setKeepScreenOn({ keepScreenOn: false }) } catch (e) {}
+    }, 8000)
+  },
+
   buzz(kind) {
     this.silence()
+    this.announce()
     const b = BUZZ[kind]
     const fallback = () => {
       try {

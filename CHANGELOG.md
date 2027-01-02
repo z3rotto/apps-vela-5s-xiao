@@ -1,5 +1,8 @@
 # Changelog
 
+## Intervalli 1.2.0 (02/01/2027)
+- A ogni cambio di fase: scritta «Pausa, 1 min», la stessa come titolo dell'audio e tentativo di accendere lo schermo. Nessuna notifica di sistema: l'API non esiste.
+
 ## Biglietto 1.0.0 (02/01/2027)
 - Nuova app in `biglietto-qr/`: contatto vCard come QR, dati inseriti sull'orologio.
 

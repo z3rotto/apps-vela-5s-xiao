@@ -32,6 +32,7 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
       await tap(160,384,300); await shot('4-in-pausa.png');     // Pausa
       await sleep(4000); await shot('5-in-pausa-4s-dopo.png');
       await tap(160,384,9000); await shot('6-pausa-ciclo.png'); // Riprendi
+      // la scritta di cambio fase resta 5 s
       await sleep(16000); await shot('7-fine.png');
       await tap(320,384); await shot('7b-dopo-esci.png');       // Esci
       await tap(240,384,2000); await tap(320,384); await shot('7c-dopo-stop.png');
