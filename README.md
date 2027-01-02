@@ -12,6 +12,8 @@ Il 02/01/2027 il titolare ha installato il rpk debug 1.2.0 sul suo Watch S5 (fir
 
 `timer-intervalli/`, versione 1.0.0: timer lavoro/pausa con vibrazione ([dettagli](timer-intervalli/README.md)); provato solo in emulatore.
 
+`banco-prova/`: una schermata di prova per ogni API non ancora confermata sull'orologio ([dettagli](banco-prova/README.md)). Studio dei repo: [docs/studio-repo-vela.md](docs/studio-repo-vela.md).
+
 ## Compilare
 Serve Node.js (usato: 24).
 ```bash

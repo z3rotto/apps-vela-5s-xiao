@@ -1,0 +1,4 @@
+<script>
+// esiti in memoria, per non dipendere dalle API sotto prova
+export default { esiti: {} }
+</script>

@@ -1,0 +1,75 @@
+<template>
+  <div class="page">
+    <list class="list">
+      <list-item type="row" class="row" for="{{ righe }}">
+        <text class="name">{{ $item.nome }}</text>
+        <text class="out">{{ $item.testo }}</text>
+      </list-item>
+      <list-item type="end" class="row">
+        <input class="back" type="button" value="Indietro" onclick="back" />
+      </list-item>
+    </list>
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import prove from '../../common/prove.js'
+
+export default {
+  private: {
+    righe: []
+  },
+
+  onInit() {
+    this.righe = prove.map(p => ({ nome: p.nome, testo: this.$app.$def.esiti[p.id] || 'da provare' }))
+  },
+
+  back() { router.back() }
+}
+</script>
+
+<style>
+.page {
+  width: 480px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.list {
+  width: 480px;
+  height: 480px;
+}
+
+.row {
+  width: 480px;
+  height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.name {
+  width: 360px;
+  text-align: center;
+  font-size: 28px;
+  color: #ff6900;
+}
+
+.out {
+  width: 400px;
+  height: 100px;
+  text-align: center;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.back {
+  width: 200px;
+  height: 60px;
+  border-radius: 30px;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 26px;
+}
+</style>

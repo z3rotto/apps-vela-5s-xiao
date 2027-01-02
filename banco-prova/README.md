@@ -1,0 +1,19 @@
+# Banco prova: quali API funzionano sul Watch S5
+
+Una schermata per API (vibrazione, schermo acceso, storage, file, QR, bussola, pressione, GPS, rete, telefono, Bluetooth) con il pulsante «Prova»: scrive «ok» e il dato letto, oppure codice e messaggio dell'errore. «Riepilogo» li elenca tutti (finché l'app resta aperta).
+
+Non mostra coordinate GPS, né nomi o indirizzi Bluetooth.
+
+## Provata solo in emulatore (Vela 5.0)
+- Rispondono: vibrazione, storage, file, QR, pressione, GPS (senza precisione), rete (HTTP 200 da https://example.com).
+- Nessuna risposta: bussola.
+- Assenti nell'emulatore: schermo acceso, telefono (interconnect), Bluetooth.
+
+Non dice nulla sull'orologio: «Telefono» senza app Android compagna può al massimo mostrare che l'API risponde.
+
+```bash
+cd banco-prova
+npm ci && npm test && npm run build   # -> dist/dev.esempio.bancoprova.debug.1.0.0.rpk
+HOME="$(realpath ../.vela-home)" node tools/prova-emulatore.js
+```
+La forma della scansione Bluetooth segue [moto-nav-hud](https://github.com/ThanhNg224/moto-nav-hud) (MIT, Nguyen Phuc Thanh); il codice è scritto da zero.

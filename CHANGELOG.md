@@ -1,5 +1,8 @@
 # Changelog
 
+## Banco prova 1.0.0 (02/01/2027)
+- Nuova app in `banco-prova/` e studio di 7 repo Vela.
+
 ## Intervalli 1.0.0 (02/01/2027)
 - Nuova app in `timer-intervalli/`: timer lavoro/pausa con vibrazione, preset e impostazioni salvate.
 

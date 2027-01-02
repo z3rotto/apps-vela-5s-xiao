@@ -1,0 +1,48 @@
+<template>
+  <div class="page">
+    <input class="b" style="left: 87px; top: 56px;" type="button" value="Vibrazione" onclick="open('vibrazione')" />
+    <input class="b" style="left: 248px; top: 56px;" type="button" value="Schermo" onclick="open('schermo')" />
+    <input class="b" style="left: 87px; top: 120px;" type="button" value="Storage" onclick="open('storage')" />
+    <input class="b" style="left: 248px; top: 120px;" type="button" value="File" onclick="open('file')" />
+    <input class="b" style="left: 87px; top: 184px;" type="button" value="QR" onclick="open('qr')" />
+    <input class="b" style="left: 248px; top: 184px;" type="button" value="Bussola" onclick="open('bussola')" />
+    <input class="b" style="left: 87px; top: 248px;" type="button" value="Pressione" onclick="open('pressione')" />
+    <input class="b" style="left: 248px; top: 248px;" type="button" value="GPS" onclick="open('gps')" />
+    <input class="b" style="left: 87px; top: 312px;" type="button" value="Rete" onclick="open('rete')" />
+    <input class="b" style="left: 248px; top: 312px;" type="button" value="Telefono" onclick="open('telefono')" />
+    <input class="b" style="left: 87px; top: 376px;" type="button" value="Bluetooth" onclick="open('ble')" />
+    <input class="b r" style="left: 248px; top: 376px;" type="button" value="Riepilogo" onclick="summary" />
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+
+export default {
+  open(id) { router.push({ uri: 'pages/prova', params: { id } }) },
+  summary() { router.push({ uri: 'pages/riepilogo' }) }
+}
+</script>
+
+<style>
+.page {
+  width: 480px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.b {
+  position: absolute;
+  width: 145px;
+  height: 54px;
+  border-radius: 27px;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.r {
+  background-color: #ff6900;
+  color: #000000;
+}
+</style>

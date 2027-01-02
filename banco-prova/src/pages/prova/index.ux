@@ -1,0 +1,148 @@
+<template>
+  <div class="page">
+    <text class="title">{{ nome }}</text>
+    <qrcode class="qr" if="{{ qr }}" value="{{ qr }}"></qrcode>
+    <text class="out" if="{{ !qr }}">{{ testo }}</text>
+    <text class="ask">{{ domanda }}</text>
+    <input class="yn" if="{{ domanda }}" style="left: 130px;" type="button" value="Sì" onclick="answer('sì')" />
+    <input class="yn" if="{{ domanda }}" style="left: 250px;" type="button" value="No" onclick="answer('no')" />
+    <input class="go" type="button" value="Prova" onclick="go" />
+    <input class="back" type="button" value="Indietro" onclick="back" />
+  </div>
+</template>
+
+<script>
+import router from '@system.router'
+import prove from '../../common/prove.js'
+import esito from '../../common/esito.js'
+
+export default {
+  protected: {
+    id: ''
+  },
+  private: {
+    nome: '',
+    testo: 'Premi Prova',
+    domanda: '',
+    qr: ''
+  },
+
+  onInit() {
+    this.prova = prove.filter(p => p.id === this.id)[0]
+    this.nome = this.prova.nome
+    this.cancel = null
+  },
+
+  go() {
+    this.leave()
+    this.domanda = ''
+    this.testo = 'Attendo...'
+    this.cancel = esito.una(fine => this.prova.run(fine), this.prova.sec, text => {
+      this.testo = text
+      this.$app.$def.esiti[this.id] = text
+      if (this.prova.qr) this.qr = this.prova.qr
+      if (this.prova.ask && text.indexOf('eccezione') !== 0) this.domanda = this.prova.ask
+    })
+  },
+
+  answer(r) {
+    const text = this.$app.$def.esiti[this.id].split(' | ')[0]
+    this.$app.$def.esiti[this.id] = text + ' | visto: ' + r
+    this.domanda = 'Segnato: ' + r
+  },
+
+  leave() {
+    if (this.cancel) this.cancel()
+    this.cancel = null
+    try { if (this.prova.stop) this.prova.stop() } catch (e) {}
+  },
+
+  back() { router.back() },
+
+  onDestroy() { this.leave() }
+}
+</script>
+
+<style>
+.page {
+  width: 480px;
+  height: 480px;
+  background-color: #000000;
+}
+
+.title {
+  position: absolute;
+  left: 90px;
+  top: 30px;
+  width: 300px;
+  text-align: center;
+  font-size: 34px;
+  color: #ff6900;
+}
+
+.out {
+  position: absolute;
+  left: 50px;
+  top: 90px;
+  width: 380px;
+  height: 150px;
+  text-align: center;
+  font-size: 26px;
+  color: #ffffff;
+}
+
+.qr {
+  position: absolute;
+  left: 165px;
+  top: 88px;
+  width: 150px;
+  height: 150px;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.ask {
+  position: absolute;
+  left: 40px;
+  top: 244px;
+  width: 400px;
+  text-align: center;
+  font-size: 22px;
+  color: #ffcc00;
+}
+
+.yn {
+  position: absolute;
+  top: 278px;
+  width: 100px;
+  height: 52px;
+  border-radius: 26px;
+  background-color: #cccccc;
+  color: #000000;
+  font-size: 24px;
+}
+
+.go {
+  position: absolute;
+  left: 140px;
+  top: 340px;
+  width: 200px;
+  height: 60px;
+  border-radius: 30px;
+  background-color: #ff6900;
+  color: #000000;
+  font-size: 30px;
+}
+
+.back {
+  position: absolute;
+  left: 160px;
+  top: 408px;
+  width: 160px;
+  height: 50px;
+  border-radius: 25px;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 22px;
+}
+</style>
