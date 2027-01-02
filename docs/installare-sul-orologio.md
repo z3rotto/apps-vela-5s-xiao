@@ -16,8 +16,8 @@ File da installare: `ciao-mondo/dist/dev.esempio.ciaomondo.debug.1.2.0.rpk` (si 
 
 ## Prima di cominciare (a mano)
 - **AuthKey e account:** le app di terzi ottengono il controllo completo dell'orologio e chiedono il login Xiaomi. Decidi tu se ti sta bene. Non incollare mai password o AuthKey in chat, file o repo.
-- **Non premere «Annulla associazione»** in Mi Fitness: invalida la chiave e può cancellare dati dell'orologio.
-- Sull'orologio: Impostazioni → Informazioni, annota modello e firmware. In Mi Fitness annota la versione. Batteria sopra il 30%.
+- **Non annullare l'associazione** dell'orologio: invalida la chiave e può cancellare dati dell'orologio.
+- Sull'orologio: Impostazioni → Informazioni, annota modello e firmware. Annota la versione di Notify. Batteria sopra il 30%.
 
 ## Via A: Notify for Xiaomi (quella riferita funzionante su S5)
 **Attenzione:** nella prova su S5 la chiave era stata presa da un'**esportazione dei log di Mi Fitness**, non dal login dentro Notify (il login è riportato da un altro progetto, su Redmi Watch 4). La guida non descrive i passi dell'esportazione, quindi non li riporto. Se il login in Notify non funziona serve quella strada, e va fatta **con Mi Fitness ancora funzionante**: non disinstallarla prima di essere connesso.
