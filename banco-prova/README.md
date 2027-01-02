@@ -5,7 +5,8 @@ Una schermata per API (vibrazione, schermo acceso, storage, file, QR, bussola, p
 Non mostra coordinate GPS, né nomi o indirizzi Bluetooth.
 
 ## Provata solo in emulatore (Vela 5.0)
-- Rispondono: vibrazione, storage, file, QR, pressione, GPS (senza precisione), rete (HTTP 200 da https://example.com).
+- Rispondono: vibrazione, storage, file, QR, pressione, rete (HTTP 200 da https://example.com). Storage conserva il valore dopo il riavvio.
+- GPS: risposta senza coordinate.
 - Nessuna risposta: bussola.
 - Assenti nell'emulatore: schermo acceso, telefono (interconnect), Bluetooth.
 

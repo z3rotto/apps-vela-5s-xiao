@@ -63,7 +63,7 @@ export default [
       })
     }
   },
-  { id: 'qr', nome: 'QR', ask: 'Si vede il codice QR?', qr: 'https://example.com', sec: 5, run(fine) { fine('componente disegnato') } },
+  { id: 'qr', nome: 'QR', ask: 'Il telefono lo legge?', qr: 'https://example.com', sec: 5, run(fine) { fine('componente disegnato') } },
   {
     id: 'bussola', nome: 'Bussola', sec: 10,
     run(fine) {
@@ -82,7 +82,7 @@ export default [
     // niente coordinate a schermo: la foto dell'esito verrà condivisa
     id: 'gps', nome: 'GPS', sec: 95,
     run(fine) {
-      geolocation.getLocation({ timeout: 90000, success: d => fine('ok: posizione ricevuta, precisione ' + (d.accuracy ? Math.round(d.accuracy) + ' m' : 'non data')), fail: ko(fine) })
+      geolocation.getLocation({ timeout: 90000, success: d => fine(typeof d.latitude === 'number' && typeof d.longitude === 'number' ? 'ok: posizione ricevuta, precisione ' + (d.accuracy ? Math.round(d.accuracy) + ' m' : 'non data') : 'errore: risposta senza coordinate'), fail: ko(fine) })
     }
   },
   {
@@ -107,7 +107,7 @@ export default [
       s.subscribeBLEDeviceFind({ callback: list => (list || []).forEach(d => { visti[d.deviceId] = true }), fail: ko(fine) })
       s.startBLEScan({
         filters: [{}], fail: ko(fine), // [{}] come in moto-nav-hud: sul S5 è la forma dichiarata funzionante
-        success: () => setTimeout(() => { s.stopBLEScan(); fine('ok: scansione di 10 s, dispositivi visti ' + Object.keys(visti).length) }, 10000)
+        success: () => setTimeout(() => { s.stopBLEScan(); const n = Object.keys(visti).length; fine(n ? 'ok: scansione di 10 s, dispositivi visti ' + n : 'scansione avviata, nessun dispositivo visto') }, 10000)
       })
     },
     stop() { if (this.scanner) this.scanner.stopBLEScan() }

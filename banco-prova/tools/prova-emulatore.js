@@ -30,9 +30,12 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
       await tap(...at(i),2000);
       await tap(240,370,['gps','ble','rete','telefono','bussola'].includes(names[i])?13000:6000); // Prova
       await shot((i+1)+'-'+names[i]+'.png');
+      if(names[i]==='vibrazione'){ await tap(180,304); await shot('1b-risposta-si.png'); }
       await tap(240,433,2000); // Indietro
     }
     await tap(...at(11),2000); await shot('12-riepilogo.png');
+    for(let k=0;k<8;k++){ for(let y=400;y>=100;y-=30){g.sendMouse({x:240,y,buttons:1}); await sleep(30);} await sleep(300); g.sendMouse({x:240,y:100,buttons:0}); await sleep(1000); }
+    await shot('13-riepilogo-fondo.png');
     console.log('SCREENSHOT OK');
   } finally { await m.stopVvd(avd).catch(e=>console.error(e)); }
   process.exit(0);

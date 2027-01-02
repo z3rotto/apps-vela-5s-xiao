@@ -1,7 +1,9 @@
 <template>
   <div class="page">
     <text class="title">{{ nome }}</text>
-    <qrcode class="qr" if="{{ qr }}" value="{{ qr }}"></qrcode>
+    <div class="box" if="{{ qr }}">
+      <qrcode class="qr" value="{{ qr }}"></qrcode>
+    </div>
     <text class="out" if="{{ !qr }}">{{ testo }}</text>
     <text class="ask">{{ domanda }}</text>
     <input class="yn" if="{{ domanda }}" style="left: 130px;" type="button" value="Sì" onclick="answer('sì')" />
@@ -91,12 +93,20 @@ export default {
   color: #ffffff;
 }
 
-.qr {
+.box {
   position: absolute;
-  left: 165px;
-  top: 88px;
-  width: 150px;
-  height: 150px;
+  left: 155px;
+  top: 74px;
+  width: 170px;
+  height: 170px;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+.qr {
+  width: 136px;
+  height: 136px;
   background-color: #ffffff;
   color: #000000;
 }
