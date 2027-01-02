@@ -6,7 +6,7 @@ Scelta: toolchain da riga di comando (`aiot-toolkit`), non AIoT-IDE. Nessun `sud
 | Cosa | Dove | Spazio |
 |---|---|---|
 | `aiot-toolkit` 2.0.5 + `@aiot-toolkit/jsc` (con `adb` incluso) | `ciao-mondo/node_modules/` | 364 MB |
-| Emulatore Vela, skin, immagine `vela-watch-5.0` (e `vela-miwear-watch-5.0`), AVD `s5` 480×480 tondo | `.vela-home/` (fuori da git) | 2,6 GB |
+| Emulatore Vela, skin, immagine `vela-watch-5.0` (e `vela-miwear-watch-5.0`), AVD `velaprova480` 480×480 tondo | `.vela-home/` (fuori da git) | 2,6 GB |
 
 `npm audit` segnala 24 vulnerabilità nelle dipendenze del toolkit (2 critiche). Sono strumenti di build locali, non finiscono nell'app; non ho lanciato `audit fix --force`.
 
@@ -24,7 +24,7 @@ Il giro Audio è separato (dopo `npm run build`): `HOME="$(realpath ../.vela-hom
 
 La prova non confronta le immagini: `SCREENSHOT OK` dice solo che sono state scattate, vanno guardate.
 
-Su una macchina nuova vanno prima scaricati emulatore e AVD: `HOME="$(realpath ../.vela-home)" npx aiot crateVelaAvd` (interattivo; scegliere `vela-watch-5.0`, nome `s5`, 480×480). Io ho creato l'AVD con uno script temporaneo, quindi questo comando non è provato.
+Su una macchina nuova vanno prima scaricati emulatore e AVD: `HOME="$(realpath ../.vela-home)" npx aiot crateVelaAvd` (interattivo; scegliere `vela-watch-5.0`, nome `velaprova480`, 480×480). Il nome non deve comparire in percorsi o nomi di progetto: se lo spegnimento fallisce, il toolkit fa `kill -9` su ogni processo che lo ha nella riga di comando (`s5` compariva in `xiaomi-watch-s5`). Io ho creato l'AVD con uno script temporaneo, quindi questo comando non è provato.
 
 ## Note
 - L'emulatore usa KVM solo se disponibile; qui `/dev/kvm` è accessibile. L'immagine Vela è ARM.

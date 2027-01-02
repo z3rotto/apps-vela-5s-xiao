@@ -1,16 +1,18 @@
-// Uso: node tools/prova-emulatore.js [audio]. Avvia l'AVD "s5", installa l'.rpk debug, fotografa, tocca il pulsante, fotografa. Uso: vedi docs/setup.md
+// Uso: node tools/prova-emulatore.js [audio]. Avvia l'AVD "velaprova480", installa l'.rpk debug, fotografa, tocca il pulsante, fotografa. Uso: vedi docs/setup.md
 const os=require('os'),path=require('path'),fs=require('fs');
 const root=path.join(__dirname,'..');
 const {VvdManager}=require(path.join(root,'node_modules/@aiot-toolkit/emulator'));
 const {package:pkg,versionName}=require(path.join(root,'src/manifest.json'));
 const out=path.join(root,'../docs/screenshots');
 process.env.QEMU_AUDIO_DRV='none'; // l'emulatore non deve aprire il microfono vero del computer
+// nome unico: se lo spegnimento fallisce il toolkit fa kill -9 su ogni processo che lo contiene nella riga di comando
+const avd='velaprova480';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_modules/@miwt/adb/bin/linux')+':'+process.env.PATH;
 (async()=>{
   const m=new VvdManager({sdkHome:path.join(os.homedir(),'.vela/sdk')});
   const rpk=path.join(root,'dist',fs.readdirSync(path.join(root,'dist')).find(f=>f.endsWith('.debug.'+versionName+'.rpk')));
-  const r=await m.startVvd({vvdName:'s5',qtHideWindow:true,grpcPort:8554}); // niente serialPort: il toolkit 2.0.5 genera '-port' senza valore
+  const r=await m.startVvd({vvdName:avd,qtHideWindow:true,grpcPort:8554}); // niente serialPort: il toolkit 2.0.5 genera '-port' senza valore
   try{
     await sleep(8000);
     await r.emulatorInstance.pushAndInstall(rpk,pkg);
@@ -39,6 +41,6 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
     }
     }
     console.log('SCREENSHOT OK');
-  } finally { await m.stopVvd('s5').catch(e=>console.error(e)); }
+  } finally { await m.stopVvd(avd).catch(e=>console.error(e)); }
   process.exit(0);
 })().catch(e=>{console.error('FALLITO',e);process.exit(1)});
