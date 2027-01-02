@@ -12,13 +12,13 @@ Durata del lavoro, della pausa e numero di cicli (default 25 / 5 / 4), preset «
 In `moto-nav-hud`, sul S5 con firmware 3.222.007, una versione dell'app si congelava a schermo spento; in una prova breve successiva (circa 60 s, con un collegamento Bluetooth attivo) no. Non dice se valga per un timer senza Bluetooth ([DEVLOG](https://github.com/ThanhNg224/moto-nav-hud/blob/HEAD/docs/DEVLOG.md)). Anche l'elenco cinese delle API non ha sveglie né promemoria.
 
 ## Avviso di fase (1.2.0)
-**Notifiche:** sul firmware dell'emulatore Vela 5.0 `@system.notification` **non esiste** (`can not find feature: system.notification`, `typeof notification` = `undefined`; non è fra le feature registrate nell'immagine `nuttx`), la documentazione delle API non la elenca e nessuno dei 7 repo studiati la usa. Sul S5 (fw 3.220.063) non è stata provata a parte. Ripieghi in Intervalli 1.2.0, a ogni cambio di fase: `prompt.showToast` (visto in emulatore con l'app aperta), `audio.meta` con la fase come titolo (forse visibile nel controllo musica dell'orologio) e `brightness.setKeepScreenOn(true)` per 8 s (forse accende lo schermo). **In background nessuno dei tre è verificato.**
+**Notifiche:** `@system.notification` **non è documentata** su Vela, nessuno dei 7 repo studiati la usa ed è **assente nell'emulatore** (`can not find feature`). Questo non dimostra che manchi sul S5: l'emulatore non ha nemmeno `brightness` e `bluetooth.ble`, che sull'orologio funzionano. **Sul S5 (fw 3.220.063) è da provare:** Intervalli 1.2.0 la dichiara, se c'è chiama `notification.show`, e nella schermata «Fine» scrive «Notifiche: assenti / chiamata inviata / errore». Ripieghi a ogni cambio di fase: `audio.meta` con la fase come titolo (forse visibile nel controllo musica), `setKeepScreenOn(true)` per 8 s (tentativo: potrebbe solo impedire lo spegnimento, non riaccendere) e, solo se la pagina non è davanti, `prompt.showToast`. La scritta a comparsa con l'app aperta **blocca i tocchi** sui pulsanti che copre (visto in emulatore), per questo lì non si usa. In background nulla di questo è verificato.
 
 ## Schermo acceso
 «Schermo acceso non supportato» compare se `setKeepScreenOn` fallisce o lancia un'eccezione. Se l'orologio accetta la chiamata e la ignora, non compare nulla.
 
 ## Stato
-Versione 1.1.0 provata solo nell'emulatore Vela 5.0.
+La 1.1.0 è confermata in background sul S5; la 1.2.0 è provata solo nell'emulatore Vela 5.0.
 - In emulatore: impostazioni, ciclo completo, pausa/ripresa, stop, impostazioni e timer in corso conservati dopo il riavvio.
 - La versione 1.0.0 sull'orologio funziona ad app aperta (prova del titolare, 02/01/2027).
 - L'emulatore non ha `system.brightness`, quindi si vede l'avviso «Schermo acceso non supportato»; se sul S5 lo schermo resti acceso è da provare.

@@ -24,11 +24,11 @@ process.env.PATH=path.join(root,'node_modules/@aiot-toolkit/emulator/node_module
     const g=r.getAgent(); await g.waitForReady(); fs.mkdirSync(out,{recursive:true});
     const shot=async n=>fs.writeFileSync(path.join(out,n),await g.getScreenshot());
     const tap=async(x,y,wait=800)=>{g.sendMouse({x,y,buttons:1}); await sleep(150); g.sendMouse({x,y,buttons:0}); await sleep(wait);};
-    if(again) await shot('8-riavvio.png');
+    if(again){ await shot('8-riavvio.png'); await tap(320,384); await shot('8b-dopo-stop.png'); }
     else {
       await shot('1-impostazioni.png');
       await tap(342,74); await shot('2-preset-prova.png');      // Prova: 10 s / 5 s / 2 cicli
-      await tap(240,384,2000); await shot('3-lavoro.png');      // Avvia
+      await tap(240,384,2000); await shot('3-lavoro.png');      // Avvia (con la scritta di fase)
       await tap(160,384,300); await shot('4-in-pausa.png');     // Pausa
       await sleep(4000); await shot('5-in-pausa-4s-dopo.png');
       await tap(160,384,9000); await shot('6-pausa-ciclo.png'); // Riprendi

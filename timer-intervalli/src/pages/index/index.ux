@@ -81,7 +81,7 @@ export default {
     this.pauseLabel = r.done ? 'Ripeti' : paused ? 'Riprendi' : 'Pausa'
     this.stopLabel = r.done ? 'Esci' : 'Stop'
     this.keepOn(!r.done && !paused)
-    this.warn = app.warn || this.screenWarn
+    this.warn = r.done ? app.notice : app.warn || this.screenWarn
   },
 
   apply(c) {
@@ -131,6 +131,7 @@ export default {
   },
 
   keepOn(on) {
+    if (!on && this.$app.$def.waking) return
     if (on === this.awake) return
     this.awake = on
     const failed = () => { if (on) this.screenWarn = 'Schermo acceso non supportato' }
@@ -143,6 +144,7 @@ export default {
 
   onShow() {
     this.$app.$def.visible = true
+    this.$app.$def.seen = true
     this.awake = false
     this.$app.$def.tick()
     this.render()

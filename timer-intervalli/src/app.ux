@@ -6,6 +6,7 @@ import vibrator from '@system.vibrator'
 import audio from '@system.audio'
 import brightness from '@system.brightness'
 import prompt from '@system.prompt'
+import notification from '@system.notification'
 import timer from './common/timer.js'
 
 // [durata ms, intervallo ms, ripetizioni] e ripiego con vibrate(): lavoro, pausa, fine
@@ -23,6 +24,9 @@ let wake = null
 export default {
   run: null, // { config, list, i, end, left, done }
   warn: '',
+  waking: false, // per 8 s la pagina non deve spegnere lo schermo
+  notice: '', // esito della notifica di sistema, mostrato alla fine
+  seen: false, // evita la scritta mentre l'app si sta ancora aprendo
   visible: false, // lo tengono le pagine con onShow/onHide
 
   onCreate() {
@@ -147,10 +151,25 @@ export default {
     const text = timer.label(r.done ? undefined : r.list[r.i])
     console.log('[intervalli] avviso ' + text)
     try { audio.meta = { title: text, artist: 'Intervalli' } } catch (e) {}
-    try { prompt.showToast({ message: text, duration: 5000 }) } catch (e) {}
+    // con la pagina davanti la fase si legge già, e la scritta coprirebbe Pausa e Stop bloccando i tocchi
+    if (this.seen && !this.visible) {
+      try { prompt.showToast({ message: text, duration: 3000 }) } catch (e) {}
+    }
+    // API non documentata su Vela: se sul S5 c'è, la usiamo
+    if (!notification) this.notice = 'Notifiche: assenti'
+    else {
+      try {
+        notification.show({ contentTitle: 'Intervalli', contentText: text })
+        this.notice = 'Notifiche: chiamata inviata'
+      } catch (e) {
+        this.notice = 'Notifiche: ' + e.message
+      }
+    }
     clearTimeout(wake)
+    this.waking = true
     try { brightness.setKeepScreenOn({ keepScreenOn: true }) } catch (e) {}
     wake = setTimeout(() => {
+      this.waking = false
       // con la pagina visibile e il timer in corso lo schermo deve restare acceso
       if (this.visible && this.run && !this.run.done && this.run.left === null) return
       try { brightness.setKeepScreenOn({ keepScreenOn: false }) } catch (e) {}
