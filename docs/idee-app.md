@@ -15,6 +15,7 @@ Esiti del titolare del 02/01/2027. «Confermata» = provata sul suo orologio.
 | Bussola (`sensor`) | Confermata |
 | Pressione (`sensor`) | Confermata |
 | Registrazione e riascolto (`record`, `audio`) | Confermata (pagina Audio) |
+| Background con audio muto (`system.audio`) | Confermata (Intervalli 1.1.0) |
 | Telefono (`interconnect`) | Riferito ok senza il testo (non riportato nell'ultima prova): al massimo l'API risponde; **scambio di messaggi non provato** |
 | Rete (`fetch`) | **Da capire:** errore 35 «ssl connect error» su https://example.com (quindi una via di rete sembra esserci) |
 | GPS (`geolocation`) | **No:** errore 204 «get location time out» |
@@ -33,7 +34,7 @@ Restano ferme: percorso GPS (9), finché `geolocation` non risponde; telecomando
 
 ## Limiti che valgono per tutte
 - **Niente notifiche** create o lette da un'app: nessuna API documentata.
-- **Background non affidabile:** la documentazione cita solo audio, `request` e `geolocation`; l'autore di [WaterReminderWatch](https://github.com/LonelyTangzz/WaterReminderWatch) riferisce che su Watch S4 nessuno dei tre ha funzionato. Progettare per app aperta.
+- **Background confermato sul S5** (3.220.063, Intervalli 1.1.0, esito del titolare del 02/01/2027): con `system.audio` dichiarato in `config.background.features` nel manifest e un audio muto in ciclo (`audio.loop`), con il motore in `app.ux`, l'app continua a funzionare in background. Vale da riusare nelle prossime app. Non riportati: durata massima, consumo di batteria, effetto sulla musica. Codice: `timer-intervalli/src/app.ux`. Senza questo accorgimento l'app va considerata ferma quando non è in primo piano (l'autore di [WaterReminderWatch](https://github.com/LonelyTangzz/WaterReminderWatch) riferisce che su Watch S4 non funziona: sul tuo S5 sì).
 - **Battito, passi, SpO2, sonno:** nessuna API documentata.
 - **Niente mappe interattive, canvas, webview, video.** Una mappa è possibile solo come immagine preparata dal telefono.
 - **Rete e messaggi solo attraverso il telefono, e tu usi solo Notify for Xiaomi** (non Mi Fitness): `fetch` e `interconnect` **via Mi Fitness non sono disponibili per te**. Alternative da provare, nessuna verificata sul S5: due progetti per Watch S4 dicono che Notify fa da ponte internet per `fetch` ([WatchNav](https://github.com/Nurdiansyah-Pratama/Navigation-For-Smartwatch), [NothingAI](https://github.com/Nurdiansyah-Pratama/NothingAI)); per `interconnect` Notify ha una [sua libreria Android](https://mibandnotify.com/xiaomi-mi-band/notify-xms-app-instructions.php) con esempi (non quella ufficiale Xiaomi), che richiede di scrivere un'app compagna.
@@ -46,7 +47,7 @@ Licenze: **MIT / Apache-2.0** si possono riusare citando autore e licenza; **GPL
 
 | # | Idea: cosa fa | API | Codice da cui partire | Difficoltà | Cosa non si può fare |
 |---|---|---|---|---|---|
-| 1 | **Timer a intervalli / pomodoro:** cicli lavoro-pausa che vibrano | `vibrator`, `storage`, `brightness` | [Xiaomi-Watch-Pomodoro](https://github.com/ReidPu/Xiaomi-Watch-Pomodoro) (MIT, Watch S3/S4); [xiaomi-watch-timer](https://github.com/hongguangjun99999999/xiaomi-watch-timer) (MIT, REDMI Watch 6); [focus-buzz](https://github.com/1TRhez/focus-buzz) (MIT, Band 9 NFC) | Bassa | Suonare o vibrare in modo garantito ad app chiusa o schermo spento |
+| 1 | **Timer a intervalli / pomodoro:** cicli lavoro-pausa che vibrano | `vibrator`, `storage`, `brightness` | [Xiaomi-Watch-Pomodoro](https://github.com/ReidPu/Xiaomi-Watch-Pomodoro) (MIT, Watch S3/S4); [xiaomi-watch-timer](https://github.com/hongguangjun99999999/xiaomi-watch-timer) (MIT, REDMI Watch 6); [focus-buzz](https://github.com/1TRhez/focus-buzz) (MIT, Band 9 NFC) | Bassa | Garantire la durata in background oltre quanto provato |
 | 2 | **Biglietto con QR:** il tuo contatto (vCard) da far inquadrare | componente `qrcode` | [QT-Vela-QuickApp](https://github.com/IKUN-CXKPRO/QT-Vela-QuickApp) (Apache-2.0) | Bassa | Inviare o ricevere contatti, leggere la rubrica, NFC |
 | 3 | **Note vocali:** più registrazioni, lista, riascolto | `record`, `audio`, `file` | La nostra pagina Audio (verificata sul tuo orologio); [wrist-memo](https://github.com/xmgzxmgz/wrist-memo) (senza licenza, REDMI Watch 6) per leggere come spezza le registrazioni | Media | Trascrivere da sola; registrare durante chiamate o notifiche |
 | 4 | **Lista spesa / checklist:** spunte salvate | `list`, `storage` | [CoraTodo-OSS](https://github.com/PieTech-WS/CoraTodo-OSS) (Apache-2.0); `multi_screen_todolist` negli [esempi openvela](https://github.com/open-vela/packages_apps/tree/dev/wearable) (intestazione Apache-2.0) | Bassa (lista fissa), media se si scrive sull'orologio | Sincronizzarsi col telefono senza rete o app Android |

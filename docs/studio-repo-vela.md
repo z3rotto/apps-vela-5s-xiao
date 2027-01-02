@@ -25,6 +25,9 @@ Esiti del titolare del 02/01/2027. «Confermata» = provata sul suo orologio.
 | GPS (`geolocation`) | **No:** errore 204 «get location time out» |
 | Bluetooth (`bluetooth.ble`) | Confermata la **scansione** (10 s, 2 dispositivi); collegamento non provato |
 
+## Background
+**Background confermato sul S5** (3.220.063, Intervalli 1.1.0, esito del titolare del 02/01/2027): con `system.audio` dichiarato in `config.background.features` nel manifest e un audio muto in ciclo (`audio.loop`), con il motore in `app.ux`, l'app continua a funzionare in background. Vale da riusare nelle prossime app. Non riportati: durata massima, consumo di batteria, effetto sulla musica. Codice: `timer-intervalli/src/app.ux`.
+
 ## In breve
 
 1. **BLE sul S5:** solo `moto-nav-hud` lo fa funzionare (dichiarato, S5 46 mm, firmware **3.222.007**, non il nostro 3.220.063): scansione con `filters: [{}]` e UUID confrontato nel codice.

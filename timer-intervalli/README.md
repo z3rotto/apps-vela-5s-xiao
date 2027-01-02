@@ -7,7 +7,7 @@ Durata del lavoro, della pausa e numero di cicli (default 25 / 5 / 4), preset «
 ## Vibrazione ad app chiusa
 - Nella documentazione Vela non c'è un'API per sveglie, promemoria o notifiche.
 - L'unica strada documentata è il [background](https://iot.mi.com/vela/quickapp/en/guide/framework/other/background-running.html): `system.audio`, `system.request` o `system.geolocation` dichiarati e in uso. L'app suona un audio muto in ciclo mentre il timer gira (può interrompere la musica e consuma batteria).
-- **Non verificato:** in emulatore non si riesce a mandare l'app in background (i tasti non escono dall'app e aprirne una seconda manda in crash l'emulatore). L'autore di [WaterReminderWatch](https://github.com/LonelyTangzz/WaterReminderWatch) riferisce che su Watch S4 nessuna delle tre strade ha funzionato.
+- **Confermato sul S5** (3.220.063, esito del titolare del 02/01/2027): la 1.1.0 funziona in background. In emulatore non si poteva provare.
 
 In `moto-nav-hud`, sul S5 con firmware 3.222.007, una versione dell'app si congelava a schermo spento; in una prova breve successiva (circa 60 s, con un collegamento Bluetooth attivo) no. Non dice se valga per un timer senza Bluetooth ([DEVLOG](https://github.com/ThanhNg224/moto-nav-hud/blob/HEAD/docs/DEVLOG.md)). Anche l'elenco cinese delle API non ha sveglie né promemoria.
 
