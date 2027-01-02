@@ -1,12 +1,12 @@
 # Installare «Ciao mondo» sul Watch S5 da Android
 
-**Nessun passo di questa pagina è stato provato da noi.** Viene da fonti di terzi lette il 27/12/2026:
+Il 02/01/2027 il titolare ha installato il rpk debug 1.2.0 sul suo Watch S5 (firmware 3.220.063) con Notify for Xiaomi, file da Download: «installata e funziona» (Via A). Gli altri passi e la Via B non sono stati provati da noi. La pagina viene da fonti di terzi lette il 27/12/2026:
 [guida moto-nav-hud](https://github.com/ThanhNg224/moto-nav-hud/blob/HEAD/docs/guides/S1-cai-rpk-len-s5.md) (S5 46 mm, firmware 3.222.007, Mi Fitness 3.60.0i, telefono OPPO) e [documentazione AstroBox](https://abox.run/docs/usage/connection).
 
 File da installare: `ciao-mondo/dist/dev.esempio.ciaomondo.debug.1.2.0.rpk` (si rigenera con `npm run build`).
 
 ## Stato per il firmware 3.220.063 (verificato il 28/12/2026)
-- **Nessuna conferma su questo firmware**: l'unica prova trovata su un S5 è con 3.222.007.
+- **Aggiornamento 02/01/2027: l'installazione con Notify funziona su questo firmware** (prova del titolare). Il resto di questa sezione è lo stato precedente.
 - Un estratto di ricerca web attribuisce alla [FAQ Xiaomi del S5](https://www.mi.com/global/support/faq/details/KA-703529/) che l'orologio non supporta app di terze parti. La pagina ha risposto 403: **non l'abbiamo letta**. Di certo non c'è uno store o una via ufficiale: si passa da app di terzi, e l'orologio potrebbe rifiutare il pacchetto.
 - Nessuna fonte indica una «modalità sviluppatore» da attivare sull'orologio.
 - Versione minima di piattaforma: il manifest ora chiede `minPlatformVersion: 1000`, come le due app di terzi per S5 che lo dichiarano (CatWar2, xstrade). La versione di piattaforma del tuo orologio si leggerà nella pagina Sonda.

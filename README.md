@@ -8,7 +8,7 @@ Mini app (quick app Xiaomi Vela) per lo Xiaomi Watch S5 46 mm globale. Progetto 
 - **Sonda**: mostra sistema, spazio, rete, battito e passi ([dettagli](docs/sonda.md)).
 - **Audio**: registra 5 secondi e li riascolta.
 
-Provata solo nell'emulatore Vela 5.0, **non ancora su un orologio vero**; in emulatore il microfono e l'altoparlante non sono verificati.
+Il 02/01/2027 il titolare ha installato il rpk debug 1.2.0 sul suo Watch S5 (firmware 3.220.063) con Notify for Xiaomi, file da Download: «installata e funziona». Il dettaglio pagina per pagina non è stato riportato: microfono e altoparlante restano da verificare.
 
 ## Compilare
 Serve Node.js (usato: 24).
